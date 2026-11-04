@@ -10,7 +10,7 @@ Save remains the primary action, while downloading a draft copy is secondary. Gu
 
 Rapikan arranges scenes in list order, four per row, using the tallest rendered scene in each row to determine spacing. It frames the result in the canvas; scene order and connections are unchanged, and the position change can be undone.
 
-Undo groups consecutive typing within 700 ms only for the same project title, scene title, scene description, choice label, or choice timer. Field identity includes the scene and choice, so switching fields or scenes starts a separate undo step. Other edits and undo/redo end the typing group.
+Undo groups consecutive typing within 700 ms only for the same project title, scenario description, scene title, scene description, choice label, or choice timer. Field identity includes the scene and choice, so switching fields or scenes starts a separate undo step. Other edits and undo/redo end the typing group.
 
 ## Verification
 The authenticated browser regression passed 112 checks, including desktop-width library toggle expansion/restoration and panning. The panning assertion permits 1.5 pixels of browser subpixel rounding. A real-browser narrow-screen check also confirmed hide/reopen and expanded state. Saves in the test are mocked; persistence is not tested. See [[docs/technical/TESTING-AND-SETUP]].

@@ -49,7 +49,7 @@ try {
     $revision = (int)$original['revision'];
     $graph = ['title' => 'Test', 'startId' => 'start', 'scenes' => [
         ['id' => 'start', 'title' => 'Start', 'mediaId' => $ids[0], 'x' => 80, 'y' => 80, 'choices' => [], 'description' => "Apa pilihanmu?\nPilih jalan cerita."],
-    ]];
+    ], 'description' => "Deskripsi skenario\nuntuk pengunjung."];
     check(saveInteractiveDraft($a, $graph, $revision++), 'Save must succeed.');
     check(interactiveDraft($b)['graph'] === $graph, 'Other connection must reload the saved graph.');
     check(!saveInteractiveDraft($b, $graph, $revision - 1), 'Stale revision must not overwrite the draft.');
@@ -69,7 +69,7 @@ try {
     $a->commit();
     check(deleteInteractiveMedia($b, $ids[1]) === 'inuse', 'Delete must recheck the saved graph after acquiring the lock.');
 
-    $empty = ['title' => 'Test', 'startId' => null, 'scenes' => []];
+    $empty = ['title' => 'Test', 'startId' => null, 'scenes' => [], 'description' => ''];
     check(saveInteractiveDraft($a, $empty, $revision++), 'Unlinking the scene must save.');
     check(deleteInteractiveMedia($b, $ids[1]) === 'inuse', 'Media referenced only by another scenario must remain protected.');
     check(saveInteractiveDraft($a, $empty, 1, $scenarioId), 'The second scenario must unlink independently.');

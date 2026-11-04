@@ -1,0 +1,1871 @@
+{
+ "url": "http://localhost/wbm/uts/.local/public-scenario-fixture.html",
+ "at": "2026-11-04T15:27:38.858Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.33,
+    0.61,
+    0.84,
+    1
+   ],
+   "motion": {
+    "elements": 9,
+    "css": 3,
+    "transitions": 6,
+    "scripted": 0,
+    "videos": 1,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 3127,
+     "screens": 3.5,
+     "words": 177,
+     "img": 0,
+     "video": 1,
+     "canvas": 0,
+     "svg": 4,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [
+      "✳",
+      "✦",
+      "👤"
+     ]
+    },
+    "hero": {
+     "text": "A",
+     "words": 1,
+     "chars": 1,
+     "lines": 1,
+     "size": 120,
+     "vw": 8.3,
+     "font": "Segoe UI",
+     "weight": 700,
+     "tracking": 0,
+     "leading": 1.6,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "right",
+     "widthRatio": 0.24,
+     "top": 179,
+     "tag": "div",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Halo, saya Administrator.",
+     "words": 3,
+     "lines": 2,
+     "size": 66,
+     "font": "Segoe UI"
+    },
+    "headings": [
+     {
+      "text": "✳",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 66,
+      "vw": 4.6,
+      "font": "Segoe UI",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.06,
+      "top": 154,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "A",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 120,
+      "vw": 8.3,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.24,
+      "top": 179,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "Halo, saya Administrator.",
+      "words": 3,
+      "chars": 25,
+      "lines": 2,
+      "size": 66,
+      "vw": 4.6,
+      "font": "Segoe UI",
+      "weight": 750,
+      "tracking": -0.042,
+      "leading": 1.12,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 219,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Karya dalam sorotan.",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": -0.028,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 731,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Portofolio Kreatif",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Segoe UI",
+      "weight": 800,
+      "tracking": -0.027,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.29,
+      "top": 1076,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Cerita di tepi sungai",
+      "words": 4,
+      "chars": 21,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": -0.028,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 1374,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Ide yang diwujudkan.",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": -0.028,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 2320,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Di balik setiap karya.",
+      "words": 4,
+      "chars": 22,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": -0.028,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 2645,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Administrator",
+      "words": 1,
+      "chars": 13,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.34,
+      "top": 2792,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "👤",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Segoe UI",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.08,
+      "top": 2815,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 10,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Segoe UI",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      19,
+      24,
+      28,
+      36,
+      44,
+      52,
+      66,
+      120
+     ],
+     "sizeCount": 15,
+     "notLoaded": [],
+     "body": {
+      "font": "Segoe UI",
+      "size": 14,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": null
+     },
+     "measureChars": 59,
+     "max": {
+      "size": 120,
+      "vw": 8.3,
+      "font": "Segoe UI",
+      "text": "A"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 5,
+     "microLabelShare": 0.066,
+     "microSamples": [
+      "PORTOFOLIO PERSONAL",
+      "01 / HIGHLIGHTS",
+      "Selamat Datang",
+      "02 / PROJECTS",
+      "03 / TENTANG SAYA"
+     ],
+     "upperShare": 0.09,
+     "centerShare": 0.05,
+     "smallText": 10
+    },
+    "eyebrows": [
+     {
+      "text": "PORTOFOLIO PERSONAL",
+      "above": "Halo, saya Administrator.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 181
+     },
+     {
+      "text": "01 / HIGHLIGHTS",
+      "above": "Karya dalam sorotan.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 705
+     },
+     {
+      "text": "Selamat Datang",
+      "above": "Portofolio Kreatif",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": true,
+      "size": 10,
+      "top": 1034
+     },
+     {
+      "text": "02 / PROJECTS",
+      "above": "Ide yang diwujudkan.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 2294
+     },
+     {
+      "text": "03 / TENTANG SAYA",
+      "above": "Di balik setiap karya.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 2619
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01 / HIGHLIGHTS",
+      "size": 10,
+      "top": 705
+     },
+     {
+      "text": "02 / PROJECTS",
+      "size": 10,
+      "top": 2294
+     },
+     {
+      "text": "03 / TENTANG SAYA",
+      "size": 10,
+      "top": 2619
+     }
+    ],
+    "color": {
+     "bodyBg": "#fffcf7",
+     "bodyBgHsl": {
+      "h": 38,
+      "s": 1,
+      "l": 0.98
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#1e293b",
+       "top": 838,
+       "hsl": {
+        "h": 217,
+        "s": 0.33,
+        "l": 0.17
+       }
+      },
+      {
+       "color": "#10232e",
+       "top": 1480,
+       "hsl": {
+        "h": 202,
+        "s": 0.48,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#f8fafc",
+       "top": 2246,
+       "hsl": {
+        "h": 210,
+        "s": 0.4,
+        "l": 0.98
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#607786",
+       "share": 0.58
+      },
+      {
+       "color": "#17384d",
+       "share": 0.16
+      },
+      {
+       "color": "#167da5",
+       "share": 0.11
+      },
+      {
+       "color": "#526e7e",
+       "share": 0.09
+      },
+      {
+       "color": "#64748b",
+       "share": 0.03
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": [
+      {
+       "text": "02 / PROJECTS",
+       "ratio": 4.4,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#167da5",
+       "bg": "#f8fafc"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 1,
+     "radius": 12,
+     "height": 49,
+     "withShadow": 1,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Jelajahi karya ↗"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 6,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "a.intro-primary → rgba(22, 125, 165, 0.11) 0px 6px 20px 0px",
+      "div.intro-photo → rgba(22, 125, 165, 0.07) 0px 18px 45px 0px",
+      "div.intro-note → rgba(23, 56, 77, 0.04) 0px 8px 24px 0px",
+      "div.slider-wrapper → rgba(23, 56, 77, 0.07) 0px 15px 40px 0px"
+     ],
+     "gradients": 2,
+     "scrims": 1,
+     "gradientSamples": [
+      "div.intro-photo → linear-gradient(145deg, rgb(212, 242, 248), rgb(239, 248, 231))",
+      "div.slide-item.active → linear-gradient(130deg, rgb(216, 244, 251), rgb(255, 241, 197))"
+     ],
+     "gradientText": 0,
+     "hairlines": 3,
+     "hairlineSamples": [
+      "nav.navbar 1440px",
+      "section#profil.section.profile-section 1440px",
+      "footer.footer 1440px"
+     ],
+     "outlinedBoxes": 5,
+     "dashed": 1,
+     "blurred": 2,
+     "roundedBoxes": 6,
+     "boxRadius": 24,
+     "squareMedia": 0,
+     "roundedMedia": 1,
+     "mediaRadius": 7,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 4,
+     "fixed": true,
+     "height": 79,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": []
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 3,
+   "filled": [
+    0.51,
+    0.74,
+    1
+   ],
+   "motion": {
+    "elements": 9,
+    "css": 3,
+    "transitions": 6,
+    "scripted": 0,
+    "videos": 1,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 2798,
+     "screens": 2.7,
+     "words": 177,
+     "img": 0,
+     "video": 1,
+     "canvas": 0,
+     "svg": 4,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [
+      "✳",
+      "✦",
+      "👤"
+     ]
+    },
+    "hero": {
+     "text": "A",
+     "words": 1,
+     "chars": 1,
+     "lines": 1,
+     "size": 120,
+     "vw": 15.6,
+     "font": "Segoe UI",
+     "weight": 700,
+     "tracking": 0,
+     "leading": 1.6,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "right",
+     "widthRatio": 0.35,
+     "top": 179,
+     "tag": "div",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Halo, saya Administrator.",
+     "words": 3,
+     "lines": 2,
+     "size": 43,
+     "font": "Segoe UI"
+    },
+    "headings": [
+     {
+      "text": "✳",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 66,
+      "vw": 8.6,
+      "font": "Segoe UI",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 152,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "A",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 120,
+      "vw": 15.6,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.35,
+      "top": 179,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "Halo, saya Administrator.",
+      "words": 3,
+      "chars": 25,
+      "lines": 2,
+      "size": 43,
+      "vw": 5.6,
+      "font": "Segoe UI",
+      "weight": 750,
+      "tracking": -0.04,
+      "leading": 1.12,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.5,
+      "top": 202,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Portofolio Kreatif",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 28.4,
+      "vw": 3.7,
+      "font": "Segoe UI",
+      "weight": 800,
+      "tracking": -0.042,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.55,
+      "top": 896,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "👤",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 52,
+      "vw": 6.8,
+      "font": "Segoe UI",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.16,
+      "top": 2319,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "Administrator",
+      "words": 1,
+      "chars": 13,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.87,
+      "top": 2475,
+      "tag": "h3",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 6,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 2,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Segoe UI",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      19,
+      24,
+      25,
+      28,
+      43,
+      52,
+      66,
+      120
+     ],
+     "sizeCount": 15,
+     "notLoaded": [],
+     "body": {
+      "font": "Segoe UI",
+      "size": 14,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": null
+     },
+     "measureChars": 51,
+     "max": {
+      "size": 120,
+      "vw": 15.6,
+      "font": "Segoe UI",
+      "text": "A"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 5,
+     "microLabelShare": 0.066,
+     "microSamples": [
+      "PORTOFOLIO PERSONAL",
+      "01 / HIGHLIGHTS",
+      "Selamat Datang",
+      "02 / PROJECTS",
+      "03 / TENTANG SAYA"
+     ],
+     "upperShare": 0.09,
+     "centerShare": 0.23,
+     "smallText": 10
+    },
+    "eyebrows": [
+     {
+      "text": "PORTOFOLIO PERSONAL",
+      "above": "Halo, saya Administrator.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 164
+     },
+     {
+      "text": "Selamat Datang",
+      "above": "Portofolio Kreatif",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": true,
+      "size": 10,
+      "top": 854
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01 / HIGHLIGHTS",
+      "size": 10,
+      "top": 619
+     },
+     {
+      "text": "02 / PROJECTS",
+      "size": 10,
+      "top": 1860
+     },
+     {
+      "text": "03 / TENTANG SAYA",
+      "size": 10,
+      "top": 2171
+     }
+    ],
+    "color": {
+     "bodyBg": "#fffcf7",
+     "bodyBgHsl": {
+      "h": 38,
+      "s": 1,
+      "l": 0.98
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#1e293b",
+       "top": 738,
+       "hsl": {
+        "h": 217,
+        "s": 0.33,
+        "l": 0.17
+       }
+      },
+      {
+       "color": "#10232e",
+       "top": 1267,
+       "hsl": {
+        "h": 202,
+        "s": 0.48,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#f8fafc",
+       "top": 1812,
+       "hsl": {
+        "h": 210,
+        "s": 0.4,
+        "l": 0.98
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 2290,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#607786",
+       "share": 0.58
+      },
+      {
+       "color": "#17384d",
+       "share": 0.16
+      },
+      {
+       "color": "#167da5",
+       "share": 0.11
+      },
+      {
+       "color": "#526e7e",
+       "share": 0.09
+      },
+      {
+       "color": "#64748b",
+       "share": 0.03
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": [
+      {
+       "text": "02 / PROJECTS",
+       "ratio": 4.4,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#167da5",
+       "bg": "#f8fafc"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 2,
+     "radius": 12,
+     "height": 49,
+     "withShadow": 1,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Jelajahi karya ↗",
+      "Jelajahi Project →"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 6,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "a.intro-primary → rgba(22, 125, 165, 0.11) 0px 6px 20px 0px",
+      "div.intro-photo → rgba(22, 125, 165, 0.07) 0px 18px 45px 0px",
+      "div.intro-note → rgba(23, 56, 77, 0.04) 0px 8px 24px 0px",
+      "div.slider-wrapper → rgba(23, 56, 77, 0.07) 0px 15px 40px 0px"
+     ],
+     "gradients": 2,
+     "scrims": 1,
+     "gradientSamples": [
+      "div.intro-photo → linear-gradient(145deg, rgb(212, 242, 248), rgb(239, 248, 231))",
+      "div.slide-item.active → linear-gradient(130deg, rgb(216, 244, 251), rgb(255, 241, 197))"
+     ],
+     "gradientText": 0,
+     "hairlines": 3,
+     "hairlineSamples": [
+      "nav.navbar 768px",
+      "section#profil.section.profile-section 768px",
+      "footer.footer 768px"
+     ],
+     "outlinedBoxes": 4,
+     "dashed": 1,
+     "blurred": 2,
+     "roundedBoxes": 5,
+     "boxRadius": 24,
+     "squareMedia": 0,
+     "roundedMedia": 1,
+     "mediaRadius": 7,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 4,
+     "fixed": true,
+     "height": 79,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": []
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.51,
+    0.76,
+    0.87,
+    1
+   ],
+   "motion": {
+    "elements": 9,
+    "css": 3,
+    "transitions": 6,
+    "scripted": 0,
+    "videos": 1,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 3039,
+     "screens": 3.6,
+     "words": 177,
+     "img": 0,
+     "video": 1,
+     "canvas": 0,
+     "svg": 4,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [
+      "✳",
+      "✦",
+      "👤"
+     ]
+    },
+    "hero": {
+     "text": "A",
+     "words": 1,
+     "chars": 1,
+     "lines": 1,
+     "size": 120,
+     "vw": 30.8,
+     "font": "Segoe UI",
+     "weight": 700,
+     "tracking": 0,
+     "leading": 1.6,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.67,
+     "top": 496,
+     "tag": "div",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Halo, saya Administrator.",
+     "words": 3,
+     "lines": 2,
+     "size": 35.1,
+     "font": "Segoe UI"
+    },
+    "headings": [
+     {
+      "text": "Halo, saya Administrator.",
+      "words": 3,
+      "chars": 25,
+      "lines": 2,
+      "size": 35.1,
+      "vw": 9,
+      "font": "Segoe UI",
+      "weight": 750,
+      "tracking": -0.048,
+      "leading": 1.12,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 175,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "✳",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 48,
+      "vw": 12.3,
+      "font": "Segoe UI",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.16,
+      "top": 473,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "A",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 120,
+      "vw": 30.8,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.67,
+      "top": 496,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "✦",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Segoe UI",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.06,
+      "top": 697,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Karya dalam sorotan.",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 25,
+      "vw": 6.4,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 844,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Portofolio Kreatif",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Segoe UI",
+      "weight": 800,
+      "tracking": -0.05,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.68,
+      "top": 1109,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Cerita di tepi sungai",
+      "words": 4,
+      "chars": 21,
+      "lines": 1,
+      "size": 25,
+      "vw": 6.4,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1384,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Ide yang diwujudkan.",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 25,
+      "vw": 6.4,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2145,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Di balik setiap karya.",
+      "words": 4,
+      "chars": 22,
+      "lines": 1,
+      "size": 25,
+      "vw": 6.4,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2428,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "👤",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 52,
+      "vw": 13.3,
+      "font": "Segoe UI",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.31,
+      "top": 2545,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "Administrator",
+      "words": 1,
+      "chars": 13,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Segoe UI",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 2689,
+      "tag": "h3",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 2,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Segoe UI",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      19,
+      24,
+      25,
+      28,
+      35,
+      48,
+      52,
+      120
+     ],
+     "sizeCount": 14,
+     "notLoaded": [],
+     "body": {
+      "font": "Segoe UI",
+      "size": 14,
+      "leading": 1.85,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": null
+     },
+     "measureChars": 51,
+     "max": {
+      "size": 120,
+      "vw": 30.8,
+      "font": "Segoe UI",
+      "text": "A"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 5,
+     "microLabelShare": 0.066,
+     "microSamples": [
+      "PORTOFOLIO PERSONAL",
+      "01 / HIGHLIGHTS",
+      "Selamat Datang",
+      "02 / PROJECTS",
+      "03 / TENTANG SAYA"
+     ],
+     "upperShare": 0.09,
+     "centerShare": 0.23,
+     "smallText": 12
+    },
+    "eyebrows": [
+     {
+      "text": "PORTOFOLIO PERSONAL",
+      "above": "Halo, saya Administrator.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 137
+     },
+     {
+      "text": "0 project · Satu ruang untuk berbagai ide",
+      "above": "✳",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 11,
+      "top": 432
+     },
+     {
+      "text": "0 project · Satu ruang untuk berbagai ide",
+      "above": "A",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 11,
+      "top": 432
+     },
+     {
+      "text": "01 / HIGHLIGHTS",
+      "above": "Karya dalam sorotan.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 818
+     },
+     {
+      "text": "Selamat Datang",
+      "above": "Portofolio Kreatif",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": true,
+      "size": 10,
+      "top": 1067
+     },
+     {
+      "text": "02 / PROJECTS",
+      "above": "Ide yang diwujudkan.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 2119
+     },
+     {
+      "text": "03 / TENTANG SAYA",
+      "above": "Di balik setiap karya.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 2402
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01 / HIGHLIGHTS",
+      "size": 10,
+      "top": 818
+     },
+     {
+      "text": "02 / PROJECTS",
+      "size": 10,
+      "top": 2119
+     },
+     {
+      "text": "03 / TENTANG SAYA",
+      "size": 10,
+      "top": 2402
+     }
+    ],
+    "color": {
+     "bodyBg": "#fffcf7",
+     "bodyBgHsl": {
+      "h": 38,
+      "s": 1,
+      "l": 0.98
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#1e293b",
+       "top": 936,
+       "hsl": {
+        "h": 217,
+        "s": 0.33,
+        "l": 0.17
+       }
+      },
+      {
+       "color": "#10232e",
+       "top": 1519,
+       "hsl": {
+        "h": 202,
+        "s": 0.48,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#f8fafc",
+       "top": 2085,
+       "hsl": {
+        "h": 210,
+        "s": 0.4,
+        "l": 0.98
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 2520,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#607786",
+       "share": 0.58
+      },
+      {
+       "color": "#17384d",
+       "share": 0.16
+      },
+      {
+       "color": "#167da5",
+       "share": 0.11
+      },
+      {
+       "color": "#526e7e",
+       "share": 0.09
+      },
+      {
+       "color": "#64748b",
+       "share": 0.03
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": [
+      {
+       "text": "02 / PROJECTS",
+       "ratio": 4.4,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#167da5",
+       "bg": "#f8fafc"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 1,
+     "radius": 12,
+     "height": 49,
+     "withShadow": 1,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Jelajahi karya ↗"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 6,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "a.intro-primary → rgba(22, 125, 165, 0.11) 0px 6px 20px 0px",
+      "div.intro-photo → rgba(22, 125, 165, 0.07) 0px 18px 45px 0px",
+      "div.intro-note → rgba(23, 56, 77, 0.04) 0px 8px 24px 0px",
+      "div.slider-wrapper → rgba(23, 56, 77, 0.07) 0px 15px 40px 0px"
+     ],
+     "gradients": 2,
+     "scrims": 1,
+     "gradientSamples": [
+      "div.intro-photo → linear-gradient(145deg, rgb(212, 242, 248), rgb(239, 248, 231))",
+      "div.slide-item.active → linear-gradient(130deg, rgb(216, 244, 251), rgb(255, 241, 197))"
+     ],
+     "gradientText": 0,
+     "hairlines": 3,
+     "hairlineSamples": [
+      "nav.navbar 390px",
+      "section#profil.section.profile-section 390px",
+      "footer.footer 390px"
+     ],
+     "outlinedBoxes": 4,
+     "dashed": 1,
+     "blurred": 2,
+     "roundedBoxes": 5,
+     "boxRadius": 48,
+     "squareMedia": 0,
+     "roundedMedia": 1,
+     "mediaRadius": 7,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 4,
+     "fixed": true,
+     "height": 95,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": []
+   },
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "5 eyebrow/kicker label(s) above headings: \"PORTOFOLIO PERSONAL\" above \"Halo, saya Administrator.\"; \"01 / HIGHLIGHTS\" above \"Karya dalam sorotan.\"; \"Selamat Datang\" (pill) above \"Portofolio Kreatif\"; \"02 / PROJECTS\" above \"Ide yang diwujudkan.\"; \"03 / TENTANG SAYA\" above \"Di balik setiap karya.\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "numbering",
+   "width": 1440,
+   "message": "Decorative index numbers: \"01 / HIGHLIGHTS\", \"02 / PROJECTS\", \"03 / TENTANG SAYA\"",
+   "fix": "Remove them. If order truly matters, write it into the words (\"First, …\") or use a real <ol>.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "5 tiny uppercase letter-spaced labels (e.g. \"PORTOFOLIO PERSONAL\", \"01 / HIGHLIGHTS\", \"Selamat Datang\", \"02 / PROJECTS\").",
+   "fix": "Use sentence-case text at a readable size, or delete the label.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "emoji",
+   "width": 1440,
+   "message": "Emoji in the page: ✳ ✦ 👤",
+   "fix": "Remove. Use words or real imagery.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient",
+   "width": 1440,
+   "message": "2 gradient fill(s): div.intro-photo → linear-gradient(145deg, rgb(212, 242, 248), rgb(239, 248, 231)) | div.slide-item.active → linear-gradient(130deg, rgb(216, 244, 251), rgb(255, 241, 197))",
+   "fix": "Use a flat colour or a real image. The only gradient allowed by default is a neutral scrim over a photo for legibility.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "shadow",
+   "width": 1440,
+   "message": "6 box-shadow(s) on elements at rest: a.intro-primary → rgba(22, 125, 165, 0.11) 0px 6px 20px 0px | div.intro-photo → rgba(22, 125, 165, 0.07) 0px 18px 45px 0px | div.intro-note → rgba(23, 56, 77, 0.04) 0px 8px 24px 0px",
+   "fix": "Remove. Separate surfaces with a tone step or space. Shadows are for things that really float (menus, dialogs, sticky bars).",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "button-fx",
+   "width": 1440,
+   "message": "Buttons with shadow/glow.",
+   "fix": "Flat fill, one colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "3 thin rule(s)/divider line(s): nav.navbar 1440px | section#profil.section.profile-section 1440px | footer.footer 1440px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "5 boxes drawn with a 1px outline.",
+   "fix": "Define a surface by its fill (one tone step from the page) or leave the content unboxed.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "dashed",
+   "width": 1440,
+   "message": "1 dashed/dotted border(s).",
+   "fix": "Remove unless it is a real drop zone.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "glass",
+   "width": 1440,
+   "message": "2 backdrop-blur surfaces.",
+   "fix": "One blurred sticky bar at most; glass cards are a tell.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (page background #fffcf7).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "contrast",
+   "width": 1440,
+   "message": "Low-contrast text: \"02 / PROJECTS\" 4.4:1 needs 4.5:1",
+   "fix": "Darken or lighten the text colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "15 different font sizes (10, 11, 12, 13, 14, 15, 16, 19, 24, 28, 36, 44, 52, 66, 120).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "body-size",
+   "width": 1440,
+   "message": "Body text is 14px (the size most of the running text is set in).",
+   "fix": "Body copy 16–20px. Map small sizes from blueprints onto your body step.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "few-pictures",
+   "width": 1440,
+   "message": "Only 1 picture(s) on the page (0 photographs, footage or raster images, 1 interface fragments). Drawings in SVG do not count.",
+   "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "10 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "still-page",
+   "width": 1440,
+   "message": "Little motion: 9 element(s) moved while the page loaded and scrolled.",
+   "fix": "Give every section an entrance for its parts (not one fade of the whole block) and add one moving picture: a looping clip or a slow move on a photograph."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "C:\\laragon\\www\\wbm\\uts\\.taste-skill\\inspect\\desktop-fold.jpg",
+   "pages": [
+    "C:\\laragon\\www\\wbm\\uts\\.taste-skill\\inspect\\desktop-page-01.jpg"
+   ]
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "C:\\laragon\\www\\wbm\\uts\\.taste-skill\\inspect\\tablet-fold.jpg",
+   "pages": [
+    "C:\\laragon\\www\\wbm\\uts\\.taste-skill\\inspect\\tablet-page-01.jpg"
+   ]
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "C:\\laragon\\www\\wbm\\uts\\.taste-skill\\inspect\\mobile-fold.jpg",
+   "pages": [
+    "C:\\laragon\\www\\wbm\\uts\\.taste-skill\\inspect\\mobile-page-01.jpg"
+   ]
+  }
+ ]
+}

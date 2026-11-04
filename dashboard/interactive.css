@@ -6,6 +6,14 @@
 .iv-scenario h3{margin:0 0 8px;overflow-wrap:anywhere;font-size:20px}
 .iv-scenario p{margin:0;color:#597280;font-size:13px}
 .iv-scenario .iv-button{flex-shrink:0}
+.iv-publication{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,300px) auto;align-items:end;gap:20px;margin:24px 0;padding:24px;background:#f0f6f9;border-radius:8px}
+.iv-publication h3{margin:0 0 8px;font-size:17px;color:#17384d}
+.iv-publication p{max-width:520px;margin:0;font-size:13px;line-height:1.7;color:#597280}
+.iv-publication .iv-field{margin:0}
+.iv-publication select{width:100%;min-width:0;min-height:44px;padding:10px;border:1px solid #cbdbe3;border-radius:5px;background:#fff;color:#17384d;font:inherit}
+.iv-publication .iv-button{min-height:44px}
+@media(max-width:1050px){.iv-publication{grid-template-columns:minmax(0,1fr) auto}.iv-publication>div{grid-column:1/-1}}
+@media(max-width:600px){.iv-publication{grid-template-columns:minmax(0,1fr);padding:18px;gap:16px}.iv-publication select{font-size:16px}}
 .iv-fullscreen .shell{display:block;min-height:100dvh}
 .iv-fullscreen .sidebar,.iv-fullscreen .topbar{display:none}
 .iv-fullscreen .shell>main{width:100%;max-width:none;margin:0;padding:0}
@@ -177,6 +185,9 @@
 .iv-field-time input{font-variant-numeric:tabular-nums}
 .iv-field textarea{width:100%;min-height:90px;padding:10px 11px;border:1px solid #cbdbe3;border-radius:5px;background:#fff;color:var(--iv-text);font-family:inherit;font-size:13px;line-height:1.6;resize:vertical}
 .iv-field textarea:focus{outline:2px solid var(--iv-blue);outline-offset:2px}
+.iv-project-description{max-width:560px;margin:0}
+.iv-project-name .iv-project-description textarea{min-height:54px;max-height:120px;padding:8px 10px;font-size:13px}
+@media(max-width:760px){.iv-project-name .iv-project-description textarea{font-size:16px}}
 @media(max-width:760px){.iv-field textarea{font-size:16px}}
 .iv-field input:focus,.iv-field select:focus{outline:2px solid var(--iv-blue);outline-offset:2px}
 .iv-inspector-video{margin:-5px 0 17px;border-radius:6px;overflow:hidden;background:#e8f0f4}
@@ -241,7 +252,7 @@
 .iv-player-stage{position:relative;overflow:hidden;border-radius:7px;background:#10232e}
 #iv-player{display:block;width:100%;max-height:55dvh;aspect-ratio:16/9;border-radius:7px;background:#10232e}
 .iv-player-stage:has(#iv-player-choices:not(:empty)) #iv-player{filter:blur(6px)}
-.iv-player-stage:has(#iv-player:not([hidden])+#iv-player-choices:not(:empty))::after{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;background:linear-gradient(#06131a99,#06131acc);pointer-events:none}
+.iv-player-stage:has(#iv-player:not([hidden])~#iv-player-choices:not(:empty))::after{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;background:linear-gradient(#06131a99,#06131acc);pointer-events:none}
 #iv-player[hidden]{display:none}
 #iv-player::-webkit-media-controls-fullscreen-button,.iv-inspector-video video::-webkit-media-controls-fullscreen-button{display:none}
 #iv-player::-webkit-media-controls-play-button{display:none}
@@ -254,7 +265,11 @@
 #iv-player-toggle .iv-pause-icon,#iv-player-toggle[data-playing=true] .iv-play-icon{display:none}
 #iv-player-toggle[data-playing=true] .iv-pause-icon{display:block}
 #iv-player-toggle[hidden],.iv-player-stage:has(#iv-player-choices:not(:empty)) #iv-player-toggle{display:none}
+#iv-player-pause{position:absolute;inset:0 0 64px;z-index:1;width:100%;padding:0;border:0;background:transparent;cursor:pointer}
+#iv-player-pause[hidden]{display:none}
+#iv-player-pause:focus-visible{outline:3px solid #fff;outline-offset:-4px}
 #iv-player-message{font-size:13px;color:#526e7e;line-height:1.7}
+#iv-player-message:empty{margin:0}
 #iv-player-choices{position:absolute;z-index:1;bottom:64px;left:16px;right:16px;display:grid;grid-auto-rows:max-content;gap:10px;max-width:540px;max-height:calc(100% - 80px);margin-inline:auto;overflow:auto;padding:4px;scrollbar-width:thin;scrollbar-color:#8da4b3 transparent;pointer-events:none}
 #iv-player-choices:empty{display:none}
 .iv-player-question{margin:0 0 8px;padding:0 8px;color:#fff;text-align:center;font-size:clamp(18px,2.2vw,24px);font-weight:600;line-height:1.45;letter-spacing:-.3px;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:auto}
@@ -263,9 +278,15 @@
 #iv-player-choices .iv-button:hover{background:#fff;border-color:#91cde9}
 #iv-player-choices .iv-button:active{background:#dceef6;border-color:#91cde9}
 #iv-player-choices .iv-button:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:inset 0 0 0 2px #24779d}
-#iv-player[hidden]+#iv-player-choices{position:static;max-height:none;padding:16px;pointer-events:auto}
+#iv-player[hidden]~#iv-player-choices{position:static;max-height:none;padding:16px;pointer-events:auto}
 @media(max-width:600px){#iv-player{aspect-ratio:4/5;max-height:60dvh}#iv-player-choices{left:12px;right:12px}.iv-player-question{font-size:18px}#iv-player-choices .iv-button{font-size:16px;padding:10px 12px}}
 .iv-preview-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:24px;padding-top:18px;border-top:1px solid #dce6eb;color:#526e7e;font-size:12px}
+.iv-public-player{width:100%;max-height:none;overflow:visible;border:0;padding:0;background:transparent;font-family:inherit}
+.iv-public-player #iv-player{max-height:70dvh}
+.iv-public-player #iv-player-message,.interactive-story-section .section-title p{font-size:16px}
+#interactive-story-title{overflow-wrap:anywhere}
+.iv-scenario-description{white-space:pre-wrap;overflow-wrap:anywhere}
+.iv-public-player .iv-button{font-family:inherit}
 #iv-player-scene{min-width:0;overflow-wrap:anywhere}
 .iv-confirm-dialog{max-width:440px;font-size:13px;line-height:1.7}
 .iv-confirm-dialog h2{font-size:21px;margin-top:0}

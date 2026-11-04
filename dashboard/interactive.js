@@ -1,6 +1,7 @@
 (() => {
   const data = JSON.parse(document.getElementById('iv-data').textContent);
   const graph = data.graph;
+  graph.description ??= '';
   const $ = id => document.getElementById(`iv-${id}`);
   const escape = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[character]));
   const media = id => data.media.find(file => Number(file.id) === id);
@@ -29,7 +30,6 @@
   let pan = null, spaceHeld = false, suppressCanvasClick = false;
   let connectingChoice = null, wireDrag = null, edgeScrollFrame = 0;
   let canvasWidth = 1200, canvasHeight = 800;
-  let previewScene = null, previewGraph = null;
   let sceneDuration = null;
   const videoIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>';
   function announce(message, error = false) {
@@ -287,7 +287,7 @@
     $('set-start').disabled = graph.startId === item.id;
     renderChoices();
   }
-  function render() { $('title').value = graph.title; renderNodes(); renderSceneList(); renderInspector(); }
+  function render() { $('title').value = graph.title; $('description').value = graph.description ?? ''; renderNodes(); renderSceneList(); renderInspector(); }
   function select(id, reveal = false) {
     selected = id;
     setInspectorVisible(true);
@@ -704,6 +704,7 @@
     if (row) reorder(id, graph.scenes.findIndex(item => item.id === row.dataset.order));
   });
   $('title').addEventListener('input', event => { graph.title = event.target.value; changed('title'); });
+  $('description').addEventListener('input', event => { graph.description = event.target.value; changed('description'); });
   $('scene-title').addEventListener('input', event => {
     if (!scene(selected)) return;
     scene(selected).title = event.target.value;
@@ -839,64 +840,14 @@
     announce('Salinan draft diunduh. File ini merupakan backup data; belum tersedia fitur import.');
   });
   window.addEventListener('beforeunload', event => { if (snapshot() !== baseline) { event.preventDefault(); event.returnValue = ''; } });
-  function playScene(id) {
-    previewScene = previewGraph.scenes.find(item => item.id === id);
-    if (!previewScene) return;
-    const file = media(previewScene.mediaId);
-    $('player-choices').replaceChildren();
-    $('player-message').textContent = file ? 'Pilihan bertimer muncul sesuai waktu yang diatur; pilihan lainnya muncul setelah video selesai.' : 'Scene belum memiliki video yang tersedia. Kamu bisa mencoba tombol pilihan alurnya.';
-    $('player-scene').textContent = previewScene.title;
-    $('player').pause(); $('player').hidden = !file;
-    if (file) { $('player').src = file.fileAddress; $('player').load(); }
-    else { $('player').removeAttribute('src'); $('player').load(); showPlayerChoices(previewScene.choices.map((choice, index) => ({choice, index}))); }
-    updatePlayerToggle();
-  }
-  function showPlayerChoices(choices = previewScene.choices) {
-    const description = previewScene.description?.trim();
-    $('player-choices').innerHTML = (choices.length && description ? `<p class="iv-player-question">${escape(description)}</p>` : '') + choices.map(({choice, index}) => `<button type="button" class="iv-button" data-preview-choice="${index}">${escape(choice.label)} <span aria-hidden="true">→</span></button>`).join('');
-    if (!choices.length && !previewScene.choices.length) $('player-message').textContent = 'Akhir cerita. Gunakan “Ulang dari awal” untuk mencoba alur lain.';
-    else if (choices.length) $('player-message').textContent = 'Apa yang terjadi selanjutnya? Pilih jalan ceritamu.';
-  }
+  const previewPlayer = createInteractivePlayer(data.media);
   $('preview').addEventListener('click', () => {
     if (!graph.scenes.length) return announce('Tambahkan setidaknya satu scene untuk mencoba preview.', true);
-    previewGraph = JSON.parse(snapshot());
+    const previewGraph = JSON.parse(snapshot());
     $('preview-title').textContent = previewGraph.title;
-    $('preview-dialog').showModal(); playScene(previewGraph.startId);
+    $('preview-dialog').showModal(); previewPlayer.start(previewGraph);
   });
-  const player = $('player');
-  function updatePlayerToggle() {
-    const button = $('player-toggle'), playing = !player.paused && !player.ended;
-    button.hidden = player.hidden || !player.getAttribute('src') || Boolean(player.error);
-    button.dataset.playing = String(playing);
-    button.setAttribute('aria-label', playing ? 'Jeda video' : 'Putar video');
-    button.title = button.getAttribute('aria-label');
-  }
-  ['play', 'pause', 'ended', 'emptied', 'loadedmetadata', 'error'].forEach(type => player.addEventListener(type, updatePlayerToggle));
-  $('player-toggle').addEventListener('click', async () => {
-    const source = player.getAttribute('src');
-    try {
-      if (player.paused || player.ended) await player.play();
-      else player.pause();
-    } catch (error) {
-      if (error.name !== 'AbortError' && $('preview-dialog').open && player.getAttribute('src') === source) $('player-message').textContent = 'Video belum dapat diputar. Coba lagi atau periksa file videonya.';
-    }
-    updatePlayerToggle();
-  });
-  player.addEventListener('ended', () => showPlayerChoices(previewScene.choices.map((choice, index) => ({choice, index}))));
-  player.addEventListener('timeupdate', () => {
-    if (!previewScene || player.paused) return;
-    const due = previewScene.choices.map((choice, index) => ({choice, index})).filter(({choice}) => choice.timeSec !== null && choice.timeSec !== undefined && Number(choice.timeSec) <= player.currentTime);
-    const shown = new Set([...$('player-choices').querySelectorAll('[data-preview-choice]')].map(button => Number(button.dataset.previewChoice)));
-    if (due.some(({index}) => !shown.has(index))) showPlayerChoices(due);
-  });
-  player.addEventListener('play', () => { delete player.dataset.triggeredChoice; });
-  player.addEventListener('error', () => {
-    if (!$('preview-dialog').open || !previewScene || !player.getAttribute('src')) return;
-    showPlayerChoices(previewScene.choices.map((choice, index) => ({choice, index}))); $('player-message').textContent = 'Video tidak dapat diputar. Periksa file/codec (MOV tidak didukung semua browser). Pilihan alur tetap bisa dicoba.';
-  });
-  $('player-choices').addEventListener('click', event => { const button = event.target.closest('[data-preview-choice]'); if (button) playScene(previewScene.choices[Number(button.dataset.previewChoice)].target); });
-  $('restart').addEventListener('click', () => playScene(previewGraph.startId));
-  $('preview-dialog').addEventListener('close', () => { $('player').pause(); $('player').removeAttribute('src'); $('player').load(); previewScene = null; });
+  $('preview-dialog').addEventListener('close', () => previewPlayer.stop());
   renderMedia(); render();
   new ResizeObserver(() => { resizeWorld(); renderEdges(); }).observe($('canvas'));
 })();

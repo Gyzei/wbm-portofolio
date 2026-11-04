@@ -1,0 +1,32 @@
+# Active public interactive scenario
+
+## Behavior
+The **Video Interaktif** scenario library contains a **Skenario di halaman utama** form. Select a saved, nonempty scenario and click **Simpan skenario aktif**, or select **Tidak ditampilkan** to hide the section. Empty scenarios are disabled in the selector; the server also validates the graph and available media. The library identifies the current selection beneath its title. Authentication, CSRF validation, integer ID validation, prepared statements, and the existing draft transaction lock protect changes.
+
+`interactive_video_settings` stores one nullable scenario ID in row 1. Opening the admin scenario library initializes this additive table with no active scenario; existing drafts are not changed. Public reads never create tables. With no setting/table, or with an empty/invalid active graph, the public page omits the section and navigation link.
+
+When enabled, `index.php` places the active story directly after Highlights and before Projects, with a **Cerita interaktif** navigation link. Title, palette, spacing, and typography use the existing portfolio UI. A **Deskripsi skenario** textarea beneath the editor's scenario title controls the public supporting paragraph. Save it with **Simpan draft**; it supports undo/redo and downloads. This top-level graph `description` is separate from each scene's question, defaults to empty for legacy graphs, preserves internal line breaks, and is escaped on the landing page. Empty descriptions omit the paragraph. The editor limits input to 1000 UTF-16 code units; the server validates a string of at most 4000 UTF-8 bytes, without changing database schema.
+
+The section reuses the preview's markup, CSS, and playback implementation: no autoplay, timed choices, escaped multiline scene questions, branching, fallback for unplayable media, and blurred choice background. The center icon hides while playing; clicking/tapping the video pauses it and restores the icon, except while story choices cover the center. A transparent keyboard-accessible pause button occupies the video area above the lower 64px of native controls and sits behind the choice stack. Native timeline/volume controls remain available. The landing template omits the scene-name and restart elements, and the public initial instruction is empty; admin preview retains its footer and instruction. Error/status feedback remains available, and the public terminal message does not refer to the removed restart button. Existing fullscreen/native play-button suppression remains as documented in [[docs/features/interactive-video-draft]].
+
+The selection points to the saved draft, not a publication snapshot: later saved edits become public immediately. Emptying the active draft or losing referenced source files hides the section. Public JSON contains only the selected graph's playback data and referenced media IDs/addresses, not revision, CSRF token, unrelated media, filenames, or canvas coordinates. JSON uses the `JSON_HEX_*` flags, and displayed user text is escaped. One player per document is supported.
+
+## Verification
+- `tests/interactive-publication-test.php portofolio_review_scenarios_20261029`: **24 checks passed**, covering activation, replacement, disabling, invalid/missing/empty scenarios, rollback, saved description round-trip/public updates, safe public fields/JSON, unavailable media, and public-vs-admin footer markup. Test-created rows/files were removed and the original selection restored.
+- Graph validation: **32 checks passed**, including scenario-description type/size/UTF-8 validation and legacy defaults. Isolated persistence: **27 checks passed**.
+- `tests/interactive-player-test.html`: **20 public player checks passed**, without login or database writes, covering fallback, escaping, branching without footer elements, omitted introductory instruction, center-icon hiding, tap-to-pause, control-bar clearance, timers, blur, mobile layout, and late events.
+- Existing editor regression: **165 checks passed** using static source markup, mocked saves/playback, and timer-based replacements for the six layout-frame waits because the in-app browser was not visible. Coverage includes scenario-description undo/redo/save/reload and legacy normalization. The drag/drop assertion permits one pixel of browser event rounding with the taller description header. Actual application event handlers were unmodified.
+- During the initial publication feature, public and admin-menu fixtures used isolated scenario data; unrelated portfolio queries returned empty lists. Screenshots were inspected at **1440, 768, and 390px**. The design-taste audit flagged pre-existing portfolio ornaments/typography and admin table/card conventions, retained for consistency rather than a site redesign. The later description/footer/pause changes were checked with DOM/layout assertions, not fresh screenshots. No clean whole-page design-audit score is claimed.
+- PHP/JavaScript syntax checks passed. Authenticated admin form submission and publishing against the live database were not performed.
+
+## Related project files
+- [admin.php](../../admin.php) — authenticated CSRF-protected action and asset loading.
+- [dashboard/interactive-menu.php](../../dashboard/interactive-menu.php) — active selector and library status.
+- [dashboard/interactive-store.php](../../dashboard/interactive-store.php) — additive setting, transactional activation, validated public data.
+- [index.php](../../index.php) — conditional section after Highlights and public JSON.
+- [dashboard/interactive-player.php](../../dashboard/interactive-player.php), [dashboard/interactive-player.js](../../dashboard/interactive-player.js), and [dashboard/interactive.css](../../dashboard/interactive.css) — shared markup, behavior, and styling.
+- [dashboard/interactive.php](../../dashboard/interactive.php) and [dashboard/interactive.js](../../dashboard/interactive.js) — editor integration with the shared player.
+- [tests/interactive-publication-test.php](../../tests/interactive-publication-test.php) — isolated publication persistence/security checks.
+- [tests/interactive-player-test.html](../../tests/interactive-player-test.html) and [tests/interactive-player-test.js](../../tests/interactive-player-test.js) — public player browser harness.
+
+Related: [[docs/features/public-portfolio]], [[docs/features/story-flow-editor]], [[docs/technical/TESTING-AND-SETUP]].

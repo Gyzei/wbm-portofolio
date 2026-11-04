@@ -15,8 +15,16 @@ function rejects(array $graph, string $message): void {
 $graph = ['title' => 'Cerita', 'startId' => 's1', 'scenes' => [
     ['id' => 's1', 'title' => 'Pembuka', 'mediaId' => 7, 'x' => 20, 'y' => 40, 'choices' => [['label' => 'Ke hutan', 'target' => 's2', 'timeSec' => null]], 'description' => "Ke mana kita pergi?\nPilih jalanmu."],
     ['id' => 's2', 'title' => 'Hutan', 'mediaId' => null, 'x' => 400, 'y' => 40, 'choices' => [], 'description' => ''],
-]];
+], 'description' => 'Deskripsi skenario.'];
 check(validateInteractiveGraph($graph, [7]) === $graph, 'Valid graph should remain intact.');
+$legacyScenario = $graph; unset($legacyScenario['description']);
+check(validateInteractiveGraph($legacyScenario, [7])['description'] === '', 'Legacy scenarios must default to an empty scenario description.');
+$scenario = $graph; $scenario['description'] = "  Deskripsi\n<script>Teks biasa</script>  ";
+check(validateInteractiveGraph($scenario, [7])['description'] === "Deskripsi\n<script>Teks biasa</script>", 'Scenario descriptions must preserve multiline plain text and trim outer whitespace.');
+$scenario['description'] = str_repeat('🌿', 1000);
+check(validateInteractiveGraph($scenario, [7])['description'] === $scenario['description'], 'Scenario descriptions must support UTF-8 within the byte limit.');
+$scenario['description'] = str_repeat('a', 4001); rejects($scenario, 'Oversized scenario descriptions must fail.');
+$scenario['description'] = ['text']; rejects($scenario, 'Non-string scenario descriptions must fail.');
 $legacy = $graph; unset($legacy['scenes'][0]['description']);
 check(validateInteractiveGraph($legacy, [7])['scenes'][0]['description'] === '', 'Legacy scenes must default to an empty description.');
 $described = $graph; $described['scenes'][0]['description'] = '  <b>Pertanyaan?</b>  ';
@@ -32,7 +40,7 @@ $timed['scenes'][0]['choices'][0]['timeSec'] = 86401;
 rejects($timed, 'Timers beyond 24 hours must fail validation.');
 $timed['scenes'][0]['choices'][0]['timeSec'] = 'invalid';
 rejects($timed, 'Non-numeric timers must fail validation.');
-$empty = ['title' => 'Kosong', 'startId' => null, 'scenes' => []];
+$empty = ['title' => 'Kosong', 'startId' => null, 'scenes' => [], 'description' => ''];
 check(validateInteractiveGraph($empty, []) === $empty, 'Empty draft should be saveable.');
 $reordered = $graph;
 $reordered['scenes'] = array_reverse($reordered['scenes']);

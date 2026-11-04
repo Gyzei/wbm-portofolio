@@ -67,6 +67,19 @@ document.getElementById('run').addEventListener('click', async () => {
     check(get('scene-description').value === 'Pertanyaan pertama?', 'Redo must restore a description edit.');
     doc = await mount(stored); win = frame.contentWindow;
 
+    check(get('description').value === '', 'A legacy scenario must open with an empty scenario description.');
+    const scenarioDescription = 'Deskripsi skenario\nuntuk landing page.';
+    input(get('description'), scenarioDescription);
+    get('undo').click();
+    check(get('description').value === '', 'Scenario description edits must support undo.');
+    get('redo').click();
+    check(get('description').value === scenarioDescription, 'Scenario description edits must support redo.');
+    get('save').click();
+    for (let i = 0; get('save').disabled && i < 100; i++) await new Promise(resolve => setTimeout(resolve, 10));
+    check(stored.description === scenarioDescription, 'Save must include the scenario description.');
+    doc = await mount(stored); win = frame.contentWindow;
+    check(get('description').value === scenarioDescription, 'The scenario description must survive a saved reload.');
+
     const historyGraph = clone(stored);
     historyGraph.scenes[0].choices = [{label:'Original choice', target:'b', timeSec:null}];
     doc = await mount(historyGraph); win = frame.contentWindow;
@@ -294,9 +307,9 @@ document.getElementById('run').addEventListener('click', async () => {
     player.pause = () => { pauses++; playing = false; player.dispatchEvent(new win.Event('pause')); };
     toggle.click();
     await Promise.resolve();
-    check(plays === 1 && toggle.getAttribute('aria-label') === 'Jeda video' && toggle.dataset.playing === 'true', 'Clicking Play must start playback and expose the Pause action.');
-    toggle.click();
-    check(pauses === 1 && toggle.getAttribute('aria-label') === 'Putar video' && toggle.dataset.playing === 'false', 'Clicking Pause must stop playback and restore the Play action.');
+    check(plays === 1 && toggle.hidden && !get('player-pause').hidden, 'Starting playback must hide the center icon and enable the invisible pause surface.');
+    get('player-pause').click();
+    check(pauses === 1 && !toggle.hidden && get('player-pause').hidden && toggle.getAttribute('aria-label') === 'Putar video', 'Clicking the video pause surface must pause and restore the center Play icon.');
     player.play = async () => { throw new win.DOMException('Blocked for test', 'NotAllowedError'); };
     toggle.click();
     await new Promise(resolve => win.requestAnimationFrame(resolve));
@@ -482,7 +495,7 @@ document.getElementById('run').addEventListener('click', async () => {
     transfer.setData('application/x-iv-media', '77');
     get('canvas').dispatchEvent(new win.DragEvent('drop', {bubbles:true, dataTransfer:transfer, clientX:dropBounds.left + 220, clientY:dropBounds.top + 160}));
     const dropped = doc.querySelector('[data-node]');
-    check(dropped.style.left === '188px' && dropped.style.top === '128px' && get('scene-media').querySelector('[data-custom-select]').dataset.value === '77', 'Media drop coordinates must account for the socket margin without shifting the video scene.');
+    check(Math.abs(parseFloat(dropped.style.left) - 188) <= 1 && Math.abs(parseFloat(dropped.style.top) - 128) <= 1 && get('scene-media').querySelector('[data-custom-select]').dataset.value === '77', 'Media drop coordinates must account for the socket margin within one pixel of browser event rounding.');
 
     doc = await mount({title:'Backward wire', startId:'a', scenes:[
       {id:'a', title:'Far right', mediaId:null, x:20000, y:80, choices:[{label:'Go back', target:'b'}]},

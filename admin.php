@@ -37,6 +37,22 @@ $settingsError = '';
 $settingsValues = $account;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $a = $_POST['action'] ?? '';
+  if ($a === 'active_scenario') {
+    if (!is_string($_POST['csrf_token'] ?? null) || !hash_equals($_SESSION['settings_token'], $_POST['csrf_token'])) back('interactive', 'invalid');
+    $activeId = filter_var($_POST['active_scenario'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 2147483647]]);
+    if ($activeId === false || $activeId === null) back('interactive', 'invalid');
+    require_once __DIR__ . '/dashboard/interactive-store.php';
+    try {
+      initializeInteractiveDraft($conn);
+      setActiveInteractiveScenario($conn, $activeId ?: null);
+      back('interactive', 'saved');
+    } catch (InvalidArgumentException $error) {
+      back('interactive', 'scenarioinvalid');
+    } catch (Throwable $error) {
+      error_log('Active interactive scenario: ' . $error->getMessage());
+      back('interactive', 'activationfailed');
+    }
+  }
   if ($a === 'create_scenario') {
     if (!hash_equals($_SESSION['settings_token'], (string)($_POST['csrf_token'] ?? ''))) back('interactive', 'invalid');
     require_once __DIR__ . '/dashboard/interactive-store.php';
@@ -293,6 +309,8 @@ $highlightEdit = null;
 if (isset($_GET['highlight_edit'])) foreach ($slides as $slide) if ($slide['id'] == (int)$_GET['highlight_edit']) $highlightEdit = $slide;
 if (isset($_GET['edit'])) foreach ($page === 'slides' ? $slides : $projects as $x) if ($x['id'] == (int)$_GET['edit']) $edit = $x;
 $msgs = ['saved' => 'Perubahan berhasil disimpan.', 'deleted' => 'Data berhasil dihapus.', 'uploaded' => 'Media berhasil diunggah.', 'uploadfailed' => 'Media belum dapat disimpan. Periksa koneksi database dan log server, lalu coba lagi.', 'invalid' => 'Periksa data wajib atau format file.', 'exists' => 'Username sudah digunakan.', 'inuse' => 'Video masih digunakan oleh scene. Lepaskan video di editor Video Interaktif dan simpan terlebih dahulu.', 'deletefailed' => 'Media belum dapat dihapus. Periksa file atau koneksi database, lalu coba lagi.', 'projectdeletefailed' => 'Project dan highlight belum dapat dihapus. Coba lagi.', 'cleanupfailed' => 'Entri media telah dihapus, tetapi file fisik belum terhapus. Periksa log server untuk membersihkan file tersebut.'];
+$msgs['scenarioinvalid'] = 'Skenario belum dapat ditampilkan. Pilih skenario berisi scene dan media yang valid, lalu simpan.';
+$msgs['activationfailed'] = 'Skenario aktif belum dapat disimpan. Coba lagi.';
 ?>
 <!doctype html>
 <html lang="id">
@@ -306,7 +324,7 @@ $msgs = ['saved' => 'Perubahan berhasil disimpan.', 'deleted' => 'Data berhasil 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="dashboard/dashboard.css?v=20261007-5">
   <link rel="stylesheet" href="dashboard/consistency.css?v=20261008-1">
-  <?php if ($page === 'interactive'): ?><link rel="stylesheet" href="dashboard/interactive.css?v=18"><?php endif ?>
+  <?php if ($page === 'interactive'): ?><link rel="stylesheet" href="dashboard/interactive.css?v=21"><?php endif ?>
 </head>
 
 <body class="<?= $page === 'interactive' ? 'interactive-page' . ($scenarioId ? ' iv-fullscreen' : '') : '' ?>">
@@ -557,7 +575,7 @@ $msgs = ['saved' => 'Perubahan berhasil disimpan.', 'deleted' => 'Data berhasil 
     </main>
   </div>
   <script src="dashboard/dashboard.js?v=20261022-1"></script>
-<?php if ($page === 'interactive' && $scenarioId): ?><script src="dashboard/interactive.js?v=18"></script><?php endif ?>
+<?php if ($page === 'interactive' && $scenarioId): ?><script src="dashboard/interactive-player.js?v=2"></script><script src="dashboard/interactive.js?v=21"></script><?php endif ?>
 </body>
 
 </html>

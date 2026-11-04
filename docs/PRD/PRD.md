@@ -24,8 +24,9 @@ The project is a public personal-portfolio site backed by an administrator CMS. 
 - A valid interactive graph saves/reloads, stale revisions do not overwrite it, and invalid or unavailable media is rejected.
 - A timer choice appears at its configured playback time without pausing video; unset choices appear at video end.
 - A media item in use is protected from deletion.
+- An admin can select or disable the saved scenario shown below Highlights; visitors receive only its validated playback data. See [[docs/features/active-interactive-scenario]].
 
 ## Scope exclusions and unknowns
-- A public interactive-video player is not implemented; scenarios are managed and previewed in the admin editor.
+- Scenario deletion and separate publication snapshots are not implemented; an active public scenario uses its latest saved draft.
 - Production hosting/deployment requirements and supported browser matrix are **unknown** from repository evidence.
 - No package manifest or automated build configuration is present in the project root.

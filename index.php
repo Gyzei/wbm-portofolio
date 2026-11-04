@@ -60,6 +60,8 @@ usort($projects, static function ($a, $b) use ($projectOrderSeed) {
 
 $projectCategories = array_values(array_unique(array_map(static fn($project) => trim((string)($project['category'] ?? '')) ?: 'Tanpa kategori', $projects)));
 natcasesort($projectCategories);
+require_once __DIR__ . '/dashboard/interactive-store.php';
+$interactiveScenario = publicInteractiveScenario($conn);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -70,6 +72,7 @@ natcasesort($projectCategories);
     <!-- CSS Client Page Simple Modern -->
     <link rel="stylesheet" href="client.css?v=20261007-1">
     <link rel="stylesheet" href="portfolio-refresh.css?v=20261007-3">
+    <?php if ($interactiveScenario): ?><link rel="stylesheet" href="dashboard/interactive.css?v=21"><?php endif ?>
 </head>
 <body class="client-page">
 
@@ -84,6 +87,7 @@ natcasesort($projectCategories);
                 <?php if (!empty($slides)): ?>
                     <li><a href="#slider">Highlights</a></li>
                 <?php endif; ?>
+                <?php if ($interactiveScenario): ?><li><a href="#cerita-interaktif">Cerita interaktif</a></li><?php endif ?>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#profil">Tentang Saya</a></li>
             </ul>
@@ -173,6 +177,16 @@ natcasesort($projectCategories);
                 </div>
             </div>
         </section>
+
+        <?php if ($interactiveScenario): ?>
+        <section class="section interactive-story-section" id="cerita-interaktif" aria-labelledby="interactive-story-title">
+            <div class="container">
+                <div class="section-title"><h2 id="interactive-story-title"><?= htmlspecialchars($interactiveScenario['graph']['title'], ENT_QUOTES, 'UTF-8') ?></h2><?php if ($interactiveScenario['graph']['description'] !== ''): ?><p class="iv-scenario-description"><?= htmlspecialchars($interactiveScenario['graph']['description'], ENT_QUOTES, 'UTF-8') ?></p><?php endif ?></div>
+                <div class="iv-preview-dialog iv-public-player" data-ui><?php $interactivePublic = true; require __DIR__ . '/dashboard/interactive-player.php'; unset($interactivePublic); ?></div>
+                <noscript><p>Aktifkan JavaScript untuk memutar video dan memilih jalan cerita.</p></noscript>
+            </div>
+        </section>
+        <?php endif ?>
 
         <!-- ============================================== -->
         <!-- 2. PROJECTS PORTOFOLIO                         -->
@@ -419,5 +433,10 @@ natcasesort($projectCategories);
 
     </script>
     <script src="portfolio-refresh.js?v=20261007-1"></script>
+    <?php if ($interactiveScenario): ?>
+    <script type="application/json" id="iv-public-data"><?= json_encode($interactiveScenario, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?></script>
+    <script src="dashboard/interactive-player.js?v=2"></script>
+    <script>{const data = JSON.parse(document.getElementById('iv-public-data').textContent); createInteractivePlayer(data.media).start(data.graph);}</script>
+    <?php endif ?>
 </body>
 </html>

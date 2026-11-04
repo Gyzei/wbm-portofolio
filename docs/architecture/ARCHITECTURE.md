@@ -11,6 +11,7 @@
 - `auth.php` starts the session, loads the database connection, ensures the admin table exists, and enforces the primary-account login rule. `setup-admin.php` provisions the first account only from the CLI.
 - `koneksi.php` creates the MySQL connection and ensures base content tables (`projects`, `slides`, `fileBrowser`, `profile`) exist, with compatibility alterations.
 - `dashboard/interactive.php` renders the interactive-video editor; `interactive.js`/`interactive.css` implement its client; `interactive-api.php` and `interactive-store.php` implement its JSON persistence, validation, and media safeguards.
+- `dashboard/interactive-player.php`/`interactive-player.js` provide the player used by admin preview and the optional public section. A singleton `interactive_video_settings` row selects the saved scenario; public reads validate and minimize its data without initializing schema. See [[docs/features/active-interactive-scenario]].
 - `dashboard/dashboard.js` and stylesheets support shared admin navigation, dialogs, responsive layout, and media controls.
 - `uploads/` stores new uploaded files; `assets/` contains site assets and legacy media. `fileBrowser` stores media relative paths and display names.
 

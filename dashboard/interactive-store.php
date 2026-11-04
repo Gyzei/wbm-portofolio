@@ -9,6 +9,49 @@ function initializeInteractiveDraft(mysqli $conn): void
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
     $conn->query('INSERT IGNORE INTO interactive_video (id,graph) VALUES (1,\'{"title":"Video interaktif baru","startId":null,"scenes":[]}\')');
+    $conn->query('CREATE TABLE IF NOT EXISTS interactive_video_settings (id TINYINT UNSIGNED PRIMARY KEY, scenario_id INT UNSIGNED NULL) ENGINE=InnoDB');
+    $conn->query('INSERT IGNORE INTO interactive_video_settings (id,scenario_id) VALUES (1,NULL)');
+}
+
+function setActiveInteractiveScenario(mysqli $conn, ?int $id): void
+{
+    $conn->begin_transaction();
+    try {
+        interactiveDraft($conn, true);
+        if ($id !== null) {
+            $graph = validateInteractiveGraph(interactiveDraft($conn, true, $id)['graph'], array_map('intval', array_column(interactiveMedia($conn), 'id')));
+            if (!$graph['scenes']) throw new InvalidArgumentException('Skenario kosong tidak dapat ditampilkan.');
+        }
+        $query = $conn->prepare('UPDATE interactive_video_settings SET scenario_id=? WHERE id=1');
+        $query->bind_param('i', $id);
+        $query->execute();
+        $conn->commit();
+    } catch (Throwable $error) {
+        $conn->rollback();
+        throw $error;
+    }
+}
+
+function publicInteractiveScenario(mysqli $conn): ?array
+{
+    try {
+        $row = $conn->query('SELECT v.graph FROM interactive_video_settings s JOIN interactive_video v ON v.id=s.scenario_id WHERE s.id=1')->fetch_assoc();
+        if (!$row) return null;
+        $media = interactiveMedia($conn);
+        $graph = validateInteractiveGraph(json_decode($row['graph'], true, 512, JSON_THROW_ON_ERROR), array_map('intval', array_column($media, 'id')));
+        if (!$graph['scenes']) return null;
+        $usedIds = array_column($graph['scenes'], 'mediaId');
+        $media = array_values(array_map(static fn($file) => ['id' => (int)$file['id'], 'fileAddress' => $file['fileAddress']], array_filter($media, static fn($file) => in_array((int)$file['id'], $usedIds, true))));
+        foreach ($graph['scenes'] as &$scene) unset($scene['x'], $scene['y']);
+        unset($scene);
+        return ['graph' => $graph, 'media' => $media];
+    } catch (mysqli_sql_exception $error) {
+        if ($error->getCode() !== 1146) error_log('Public interactive scenario: ' . $error->getMessage());
+        return null;
+    } catch (JsonException | InvalidArgumentException $error) {
+        error_log('Public interactive scenario: ' . $error->getMessage());
+        return null;
+    }
 }
 
 function interactiveDraft(mysqli $conn, bool $lock = false, int $id = 1): array
@@ -116,6 +159,8 @@ function validateInteractiveGraph($graph, array $mediaIds): array
     if (!is_array($graph) || !is_string($graph['title'] ?? null) || trim($graph['title']) === '' || strlen($graph['title']) > 150) {
         $fail('Judul wajib diisi, maksimal 150 byte.');
     }
+    $scenarioDescription = $graph['description'] ?? '';
+    if (!is_string($scenarioDescription) || strlen($scenarioDescription) > 4000) $fail('Deskripsi skenario harus berupa teks, maksimal 4000 byte.');
     if (!isset($graph['scenes']) || !is_array($graph['scenes']) || !array_is_list($graph['scenes']) || count($graph['scenes']) > 100) {
         $fail('Draft mendukung maksimal 100 scene.');
     }
@@ -151,5 +196,5 @@ function validateInteractiveGraph($graph, array $mediaIds): array
         $scenes[] = ['id' => $scene['id'], 'title' => trim($scene['title']), 'mediaId' => $mediaId,
             'x' => (int)$scene['x'], 'y' => (int)$scene['y'], 'choices' => $choices, 'description' => trim($description)];
     }
-    return ['title' => trim($graph['title']), 'startId' => $start, 'scenes' => $scenes];
+    return ['title' => trim($graph['title']), 'startId' => $start, 'scenes' => $scenes, 'description' => trim($scenarioDescription)];
 }
