@@ -4,15 +4,15 @@
 PHP/MySQL portfolio and admin CMS with an interactive branching-video editor.
 
 ## Current State
-Interactive video supports separate scenarios; persistence passed 27 isolated-database checks and editor regression passed 122 browser checks with mocked saves. Uploads use `uploads/`; legacy `assets/` remains supported. Admin setup is CLI-only.
+Interactive scenarios have scene questions, styled choices over blurred video, and centered playback controls; native fullscreen buttons are suppressed in Chromium. Latest checks/limits: [[docs/features/interactive-video-draft]]. Uploads support `uploads/` and legacy `assets/`; admin setup is CLI-only.
 
 ## TODO
-- [ ] Fix admin CSRF gaps, unsafe SVG uploads and project URL schemes; see [[docs/technical/REPOSITORY-AUDIT]].
+- [ ] Fix CSRF/SVG/URL risks: [[docs/technical/REPOSITORY-AUDIT]].
 - [ ] Add login throttling.
-- [ ] Verify scenario creation and switching in an authenticated browser at desktop and mobile widths.
-- [ ] Verify successful first-admin setup on a disposable database.
-- [ ] Confirm existing administrator password is not the former default before deployment.
-- [ ] Verify upload and media deletion end-to-end for `uploads/` using a disposable database.
+- [ ] Verify authenticated scenarios/preview on desktop/mobile.
+- [ ] Verify first-admin setup on a disposable database.
+- [ ] Confirm administrator password changed from former default.
+- [ ] Test `uploads/` upload/deletion end-to-end on disposable data.
 
 ## Critical Constraints
 - Preserve source media, auth/CSRF, server-side graph/media validation, and revision locking.
@@ -23,4 +23,4 @@ Interactive video supports separate scenarios; persistence passed 27 isolated-da
 - Docs index: [[docs/INDEX]]
 
 ## Session Handoff
-Use Laragon PHP's absolute path in testing notes. Never run provisioning/persistence tests against the live database.
+Localhost is unreachable; start the local server before browser checks. Use Laragon PHP's absolute path; never provision/test persistence on the live database.

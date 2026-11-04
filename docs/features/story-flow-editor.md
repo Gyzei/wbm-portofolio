@@ -2,7 +2,7 @@
 
 The full-canvas editor lets an administrator arrange scenes, connect choices, select media, and preview the selected scenario's draft. Scene selection opens the floating inspector; toolbar controls add scenes, arrange the canvas, and download a JSON backup.
 
-The canvas toolbar and scene nodes use larger controls, clearer selection and keyboard focus styling. Node dimensions and graph data format remain unchanged. See [[docs/design/DESIGN]] for editor behavior and [[docs/decisions/DECISIONS]] for persistence constraints.
+The canvas toolbar and scene nodes use larger controls, clearer selection and keyboard focus styling. Node dimensions remain unchanged. The inspector includes an optional scene description/question; see [[docs/features/interactive-video-draft]] for its storage and preview behavior. See [[docs/design/DESIGN]] for editor behavior and [[docs/decisions/DECISIONS]] for persistence constraints.
 
 The toolbar toggle hides or shows the Media/Scene library without changing the draft; on desktop the canvas expands into its space. The toggle exposes its expanded state to assistive technology.
 
@@ -10,7 +10,7 @@ Save remains the primary action, while downloading a draft copy is secondary. Gu
 
 Rapikan arranges scenes in list order, four per row, using the tallest rendered scene in each row to determine spacing. It frames the result in the canvas; scene order and connections are unchanged, and the position change can be undone.
 
-Undo groups consecutive typing within 700 ms only for the same project title, scene title, choice label, or choice timer. Field identity includes the scene and choice, so switching fields or scenes starts a separate undo step. Other edits and undo/redo end the typing group.
+Undo groups consecutive typing within 700 ms only for the same project title, scene title, scene description, choice label, or choice timer. Field identity includes the scene and choice, so switching fields or scenes starts a separate undo step. Other edits and undo/redo end the typing group.
 
 ## Verification
 The authenticated browser regression passed 112 checks, including desktop-width library toggle expansion/restoration and panning. The panning assertion permits 1.5 pixels of browser subpixel rounding. A real-browser narrow-screen check also confirmed hide/reopen and expanded state. Saves in the test are mocked; persistence is not tested. See [[docs/technical/TESTING-AND-SETUP]].

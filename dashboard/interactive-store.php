@@ -131,6 +131,8 @@ function validateInteractiveGraph($graph, array $mediaIds): array
     $scenes = [];
     foreach ($graph['scenes'] as $scene) {
         if (!is_string($scene['title'] ?? null) || trim($scene['title']) === '' || strlen($scene['title']) > 150) $fail('Setiap scene harus memiliki judul (maksimal 150 byte).');
+        $description = $scene['description'] ?? '';
+        if (!is_string($description) || strlen($description) > 4000) $fail('Deskripsi / pertanyaan harus berupa teks, maksimal 4000 byte.');
         foreach (['x', 'y'] as $axis) {
             if (!isset($scene[$axis]) || !is_numeric($scene[$axis]) || !is_finite((float)$scene[$axis]) || $scene[$axis] < 0 || $scene[$axis] > 20000) $fail('Posisi scene di luar kanvas.');
         }
@@ -147,7 +149,7 @@ function validateInteractiveGraph($graph, array $mediaIds): array
             $choices[] = ['label' => trim($choice['label']), 'target' => $choice['target'], 'timeSec' => $timeSec];
         }
         $scenes[] = ['id' => $scene['id'], 'title' => trim($scene['title']), 'mediaId' => $mediaId,
-            'x' => (int)$scene['x'], 'y' => (int)$scene['y'], 'choices' => $choices];
+            'x' => (int)$scene['x'], 'y' => (int)$scene['y'], 'choices' => $choices, 'description' => trim($description)];
     }
     return ['title' => trim($graph['title']), 'startId' => $start, 'scenes' => $scenes];
 }

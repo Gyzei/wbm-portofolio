@@ -306,7 +306,7 @@ $msgs = ['saved' => 'Perubahan berhasil disimpan.', 'deleted' => 'Data berhasil 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="dashboard/dashboard.css?v=20261007-5">
   <link rel="stylesheet" href="dashboard/consistency.css?v=20261008-1">
-  <?php if ($page === 'interactive'): ?><link rel="stylesheet" href="dashboard/interactive.css?v=15"><?php endif ?>
+  <?php if ($page === 'interactive'): ?><link rel="stylesheet" href="dashboard/interactive.css?v=18"><?php endif ?>
 </head>
 
 <body class="<?= $page === 'interactive' ? 'interactive-page' . ($scenarioId ? ' iv-fullscreen' : '') : '' ?>">
@@ -557,7 +557,7 @@ $msgs = ['saved' => 'Perubahan berhasil disimpan.', 'deleted' => 'Data berhasil 
     </main>
   </div>
   <script src="dashboard/dashboard.js?v=20261022-1"></script>
-<?php if ($page === 'interactive' && $scenarioId): ?><script src="dashboard/interactive.js?v=16"></script><?php endif ?>
+<?php if ($page === 'interactive' && $scenarioId): ?><script src="dashboard/interactive.js?v=18"></script><?php endif ?>
 </body>
 
 </html>

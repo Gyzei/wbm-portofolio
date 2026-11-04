@@ -13,10 +13,18 @@ function rejects(array $graph, string $message): void {
     throw new RuntimeException($message);
 }
 $graph = ['title' => 'Cerita', 'startId' => 's1', 'scenes' => [
-    ['id' => 's1', 'title' => 'Pembuka', 'mediaId' => 7, 'x' => 20, 'y' => 40, 'choices' => [['label' => 'Ke hutan', 'target' => 's2', 'timeSec' => null]]],
-    ['id' => 's2', 'title' => 'Hutan', 'mediaId' => null, 'x' => 400, 'y' => 40, 'choices' => []],
+    ['id' => 's1', 'title' => 'Pembuka', 'mediaId' => 7, 'x' => 20, 'y' => 40, 'choices' => [['label' => 'Ke hutan', 'target' => 's2', 'timeSec' => null]], 'description' => "Ke mana kita pergi?\nPilih jalanmu."],
+    ['id' => 's2', 'title' => 'Hutan', 'mediaId' => null, 'x' => 400, 'y' => 40, 'choices' => [], 'description' => ''],
 ]];
 check(validateInteractiveGraph($graph, [7]) === $graph, 'Valid graph should remain intact.');
+$legacy = $graph; unset($legacy['scenes'][0]['description']);
+check(validateInteractiveGraph($legacy, [7])['scenes'][0]['description'] === '', 'Legacy scenes must default to an empty description.');
+$described = $graph; $described['scenes'][0]['description'] = '  <b>Pertanyaan?</b>  ';
+check(validateInteractiveGraph($described, [7])['scenes'][0]['description'] === '<b>Pertanyaan?</b>', 'Description must be trimmed and preserved as plain text.');
+$described['scenes'][0]['description'] = str_repeat('🌿', 1000);
+check(validateInteractiveGraph($described, [7])['scenes'][0]['description'] === $described['scenes'][0]['description'], 'Descriptions must support UTF-8 within the byte limit.');
+$described['scenes'][0]['description'] = str_repeat('a', 4001); rejects($described, 'Oversized descriptions must fail.');
+$described['scenes'][0]['description'] = ['text']; rejects($described, 'Non-string descriptions must fail.');
 $timed = $graph;
 $timed['scenes'][0]['choices'][0]['timeSec'] = 12.5;
 check(validateInteractiveGraph($timed, [7])['scenes'][0]['choices'][0]['timeSec'] === 12.5, 'Branch timer seconds must be preserved.');

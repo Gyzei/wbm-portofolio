@@ -48,7 +48,7 @@ try {
     }
     $revision = (int)$original['revision'];
     $graph = ['title' => 'Test', 'startId' => 'start', 'scenes' => [
-        ['id' => 'start', 'title' => 'Start', 'mediaId' => $ids[0], 'x' => 80, 'y' => 80, 'choices' => []],
+        ['id' => 'start', 'title' => 'Start', 'mediaId' => $ids[0], 'x' => 80, 'y' => 80, 'choices' => [], 'description' => "Apa pilihanmu?\nPilih jalan cerita."],
     ]];
     check(saveInteractiveDraft($a, $graph, $revision++), 'Save must succeed.');
     check(interactiveDraft($b)['graph'] === $graph, 'Other connection must reload the saved graph.');

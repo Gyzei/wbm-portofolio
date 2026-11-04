@@ -266,11 +266,12 @@
     $('selected-number').textContent = item ? `SCENE ${number(item.id)}` : '—';
     if (!item) return;
     $('scene-title').value = item.title;
+    $('scene-description').value = item.description ?? '';
     const videoOptions = [{value:'', label:'Belum ada video'}, ...(item.mediaId !== null && !media(item.mediaId) ? [{value:item.mediaId, label:'Video tidak tersedia — pilih ulang'}] : []), ...data.media.map(file => ({value:Number(file.id), label:file.fileName}))];
     $('scene-media').innerHTML = customSelect('media', item.mediaId ?? '', 'Video scene', videoOptions);
     const file = media(item.mediaId);
     sceneDuration = null;
-    $('inspector-video').innerHTML = file ? `<video src="${escape(file.fileAddress)}" controls playsinline preload="metadata"></video>` : `<div>${videoIcon}<span>Belum ada video</span></div>`;
+    $('inspector-video').innerHTML = file ? `<video src="${escape(file.fileAddress)}" controls controlslist="nofullscreen" playsinline preload="metadata"></video>` : `<div>${videoIcon}<span>Belum ada video</span></div>`;
     const inspectorVideo = $('inspector-video').querySelector('video');
     inspectorVideo?.addEventListener('loadedmetadata', () => {
       if (scene(selected) !== item || !Number.isFinite(inspectorVideo.duration)) return;
@@ -300,7 +301,7 @@
     const file = media(mediaId);
     const item = {id:`s_${Array.from(crypto.getRandomValues(new Uint8Array(12)), byte => byte.toString(16).padStart(2, '0')).join('')}`, title:file ? file.fileName.replace(/\.[^.]+$/, '').slice(0, 100) : `Scene ${graph.scenes.length + 1}`, mediaId,
       x:Math.round(Math.min(MAX_POSITION, Math.max(0, position?.x ?? 80 + (graph.scenes.length % 4) * 320))),
-      y:Math.round(Math.min(MAX_POSITION, Math.max(0, position?.y ?? 80 + Math.floor(graph.scenes.length / 4) * 390))), choices:[]};
+      y:Math.round(Math.min(MAX_POSITION, Math.max(0, position?.y ?? 80 + Math.floor(graph.scenes.length / 4) * 390))), choices:[], description:''};
     graph.scenes.push(item);
     graph.startId ??= item.id;
     clearConnection();
@@ -715,6 +716,11 @@
     changed(`scene:${selected}:title`); renderSceneList(); updateEdgeTitles(`[data-edge-source="${selected}"], [data-edge-target="${selected}"]`);
   });
   $('set-start').addEventListener('click', () => { graph.startId = selected; changed(); render(); announce('Scene awal cerita diperbarui. Reorder tidak mengubah scene awal.'); });
+  $('scene-description').addEventListener('input', event => {
+    if (!scene(selected)) return;
+    scene(selected).description = event.target.value;
+    changed(`scene:${selected}:description`);
+  });
   $('add-choice').addEventListener('click', () => {
     const item = scene(selected), target = graph.scenes.find(other => other.id !== selected);
     if (!item || !target || item.choices.length >= 8) return;
@@ -838,14 +844,16 @@
     if (!previewScene) return;
     const file = media(previewScene.mediaId);
     $('player-choices').replaceChildren();
-    $('player-message').textContent = file ? 'Pilihan bertimer muncul sesuai waktu yang diatur; pilihan lainnya muncul setelah video selesai.' : 'Scene belum memiliki video yang tersedia. Kamu bisa mencoba pilihan alurnya di bawah.';
+    $('player-message').textContent = file ? 'Pilihan bertimer muncul sesuai waktu yang diatur; pilihan lainnya muncul setelah video selesai.' : 'Scene belum memiliki video yang tersedia. Kamu bisa mencoba tombol pilihan alurnya.';
     $('player-scene').textContent = previewScene.title;
     $('player').pause(); $('player').hidden = !file;
     if (file) { $('player').src = file.fileAddress; $('player').load(); }
     else { $('player').removeAttribute('src'); $('player').load(); showPlayerChoices(previewScene.choices.map((choice, index) => ({choice, index}))); }
+    updatePlayerToggle();
   }
   function showPlayerChoices(choices = previewScene.choices) {
-    $('player-choices').innerHTML = choices.map(({choice, index}) => `<button type="button" class="iv-button" data-preview-choice="${index}">${escape(choice.label)} <span aria-hidden="true">→</span></button>`).join('');
+    const description = previewScene.description?.trim();
+    $('player-choices').innerHTML = (choices.length && description ? `<p class="iv-player-question">${escape(description)}</p>` : '') + choices.map(({choice, index}) => `<button type="button" class="iv-button" data-preview-choice="${index}">${escape(choice.label)} <span aria-hidden="true">→</span></button>`).join('');
     if (!choices.length && !previewScene.choices.length) $('player-message').textContent = 'Akhir cerita. Gunakan “Ulang dari awal” untuk mencoba alur lain.';
     else if (choices.length) $('player-message').textContent = 'Apa yang terjadi selanjutnya? Pilih jalan ceritamu.';
   }
@@ -856,6 +864,24 @@
     $('preview-dialog').showModal(); playScene(previewGraph.startId);
   });
   const player = $('player');
+  function updatePlayerToggle() {
+    const button = $('player-toggle'), playing = !player.paused && !player.ended;
+    button.hidden = player.hidden || !player.getAttribute('src') || Boolean(player.error);
+    button.dataset.playing = String(playing);
+    button.setAttribute('aria-label', playing ? 'Jeda video' : 'Putar video');
+    button.title = button.getAttribute('aria-label');
+  }
+  ['play', 'pause', 'ended', 'emptied', 'loadedmetadata', 'error'].forEach(type => player.addEventListener(type, updatePlayerToggle));
+  $('player-toggle').addEventListener('click', async () => {
+    const source = player.getAttribute('src');
+    try {
+      if (player.paused || player.ended) await player.play();
+      else player.pause();
+    } catch (error) {
+      if (error.name !== 'AbortError' && $('preview-dialog').open && player.getAttribute('src') === source) $('player-message').textContent = 'Video belum dapat diputar. Coba lagi atau periksa file videonya.';
+    }
+    updatePlayerToggle();
+  });
   player.addEventListener('ended', () => showPlayerChoices(previewScene.choices.map((choice, index) => ({choice, index}))));
   player.addEventListener('timeupdate', () => {
     if (!previewScene || player.paused) return;
