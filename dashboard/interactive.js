@@ -1,5 +1,7 @@
 (() => {
-  const data = JSON.parse(document.getElementById('iv-data').textContent);
+  const editorData = document.getElementById('iv-data');
+  if (!editorData) return;
+  const data = JSON.parse(editorData.textContent);
   const graph = data.graph;
   graph.description ??= '';
   const $ = id => document.getElementById(`iv-${id}`);
@@ -20,7 +22,7 @@
   const MIN_ZOOM = .005, MAX_ZOOM = 2;
   const WORLD_PADDING = 32, MAX_POSITION = 20000, CANVAS_STEP = 512;
   const thumbnailObserver = new IntersectionObserver(entries => entries.forEach(({target, isIntersecting}) => {
-    if (!isIntersecting) return;
+    if (!isIntersecting || !target.isConnected) return;
     target.preload = 'metadata';
     target.src = target.dataset.lazyVideo;
     target.load();
@@ -144,16 +146,41 @@
   }
   function renderNodes() {
     if (connecting && (!scene(connecting) || (connectingChoice && !scene(connecting).choices.includes(connectingChoice)))) clearConnection();
-    $('nodes').innerHTML = graph.scenes.map(item => {
+    const nodes = $('nodes'), existing = new Map([...nodes.children].map(node => [node.dataset.node, node]));
+    const template = document.createElement('template');
+    graph.scenes.forEach((item, index) => {
       const file = media(item.mediaId), isStart = graph.startId === item.id;
-      return `<article class="iv-node ${selected === item.id ? 'is-selected' : ''}" data-node="${item.id}" tabindex="0" aria-label="Scene ${number(item.id)}: ${escape(item.title)}${isStart ? ', scene awal' : ''}" style="left:${item.x}px;top:${item.y}px">
+      template.innerHTML = `<article class="iv-node ${selected === item.id ? 'is-selected' : ''}" data-node="${item.id}" tabindex="0" aria-label="Scene ${number(item.id)}: ${escape(item.title)}${isStart ? ', scene awal' : ''}" style="left:${item.x}px;top:${item.y}px">
         <button type="button" class="iv-port iv-input-port" data-input-port="${item.id}" aria-label="Input scene ${escape(item.title)}" title="Input · lepas koneksi di sini"></button>
         <div class="iv-node-handle" title="Drag untuk memindahkan scene"><span class="iv-node-number">${number(item.id)}</span><span>${isStart ? 'SCENE AWAL' : item.choices.length ? 'SCENE' : 'AKHIR CERITA'}</span><span class="iv-node-grip" aria-hidden="true">⠿</span></div>
-        <div class="iv-node-thumbnail">${file ? `<video data-lazy-video="${escape(file.fileAddress)}#t=0.1" preload="none" muted playsinline aria-label="Thumbnail ${escape(file.fileName)}"></video><span class="iv-node-play">${videoIcon}</span>` : `${videoIcon}<span>${item.mediaId === null ? 'Tarik video ke sini' : 'Video tidak tersedia'}</span>`}</div>
+        <div class="iv-node-thumbnail" data-thumbnail-src="${escape(file?.fileAddress || '')}">${file ? `<video data-lazy-video="${escape(file.fileAddress)}#t=0.1" preload="none" muted playsinline aria-label="Thumbnail ${escape(file.fileName)}"></video><span class="iv-node-play">${videoIcon}</span>` : `${videoIcon}<span>${item.mediaId === null ? 'Tarik video ke sini' : 'Video tidak tersedia'}</span>`}</div>
         <div class="iv-node-info"><strong title="${escape(item.title)}">${escape(item.title)}</strong><small>${file ? escape(file.fileName) : 'Video belum dipilih'}</small></div>
         <div class="iv-node-choices">${item.choices.map((choice, index) => `<div class="iv-node-choice"><span>${escape(choice.label)}</span><span class="iv-choice-destination">${number(choice.target)}</span>${outputSocket(item, index)}</div>`).join('')}</div>
         <div class="iv-node-footer"><button type="button" class="iv-connect" data-connect="${item.id}" aria-label="Hubungkan ${escape(item.title)} ke scene lain"><span>+ Hubungkan scene</span></button>${outputSocket(item)}</div></article>`;
-    }).join('');
+      const next = template.content.firstElementChild;
+      let node = existing.get(item.id);
+      if (node) {
+        node.className = next.className;
+        node.style.cssText = next.style.cssText;
+        node.setAttribute('aria-label', next.getAttribute('aria-label'));
+        [...next.children].forEach((child, childIndex) => {
+          const current = node.children[childIndex];
+          if (child.classList.contains('iv-node-thumbnail') && child.dataset.thumbnailSrc && child.dataset.thumbnailSrc === current.dataset.thumbnailSrc) {
+            current.querySelector('video')?.setAttribute('aria-label', child.querySelector('video').getAttribute('aria-label'));
+            return;
+          }
+          if (child.outerHTML === current.outerHTML) return;
+          current.querySelectorAll('[data-lazy-video]').forEach(video => thumbnailObserver.unobserve(video));
+          current.replaceWith(child);
+        });
+        existing.delete(item.id);
+      } else node = next;
+      if (nodes.children[index] !== node) nodes.insertBefore(node, nodes.children[index] || null);
+    });
+    existing.forEach(node => {
+      node.querySelectorAll('[data-lazy-video]').forEach(video => thumbnailObserver.unobserve(video));
+      node.remove();
+    });
     $('nodes').querySelectorAll('[data-lazy-video]').forEach(video => thumbnailObserver.observe(video));
     $('empty').hidden = graph.scenes.length !== 0;
     $('world-size').hidden = graph.scenes.length === 0;
@@ -264,17 +291,20 @@
     $('inspector-empty').hidden = Boolean(item);
     $('scene-fields').hidden = !item;
     $('selected-number').textContent = item ? `SCENE ${number(item.id)}` : '—';
-    if (!item) return;
+    if (!item) { $('inspector-video').querySelector('video')?.pause(); $('inspector-video').replaceChildren(); return; }
     $('scene-title').value = item.title;
     $('scene-description').value = item.description ?? '';
     const videoOptions = [{value:'', label:'Belum ada video'}, ...(item.mediaId !== null && !media(item.mediaId) ? [{value:item.mediaId, label:'Video tidak tersedia — pilih ulang'}] : []), ...data.media.map(file => ({value:Number(file.id), label:file.fileName}))];
     $('scene-media').innerHTML = customSelect('media', item.mediaId ?? '', 'Video scene', videoOptions);
     const file = media(item.mediaId);
     sceneDuration = null;
-    $('inspector-video').innerHTML = file ? `<video src="${escape(file.fileAddress)}" controls controlslist="nofullscreen" playsinline preload="metadata"></video>` : `<div>${videoIcon}<span>Belum ada video</span></div>`;
+    if (!file || $('inspector-video').querySelector('video')?.getAttribute('src') !== file.fileAddress) {
+      $('inspector-video').querySelector('video')?.pause();
+      $('inspector-video').innerHTML = file ? `<video src="${escape(file.fileAddress)}" controls controlslist="nofullscreen" playsinline preload="metadata"></video>` : `<div>${videoIcon}<span>Belum ada video</span></div>`;
+    }
     const inspectorVideo = $('inspector-video').querySelector('video');
-    inspectorVideo?.addEventListener('loadedmetadata', () => {
-      if (scene(selected) !== item || !Number.isFinite(inspectorVideo.duration)) return;
+    if (inspectorVideo) inspectorVideo.onloadedmetadata = () => {
+      if (!inspectorVideo.isConnected || scene(selected) !== item || !Number.isFinite(inspectorVideo.duration)) return;
       sceneDuration = Math.min(86400, Math.floor(inspectorVideo.duration));
       const clamped = item.choices.some(choice => choice.timeSec != null && choice.timeSec > sceneDuration);
       if (clamped) {
@@ -282,7 +312,8 @@
         changed(); announce('Timer cabang disesuaikan dengan durasi video.');
       }
       renderChoices();
-    });
+    };
+    if (inspectorVideo && Number.isFinite(inspectorVideo.duration)) inspectorVideo.onloadedmetadata();
     $('set-start').textContent = graph.startId === item.id ? '✓ Scene awal cerita' : 'Jadikan scene awal';
     $('set-start').disabled = graph.startId === item.id;
     renderChoices();

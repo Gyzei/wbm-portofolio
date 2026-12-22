@@ -1,7 +1,12 @@
 <?php
 require_once __DIR__ . '/interactive-store.php';
 initializeInteractiveDraft($conn);
-$draft = interactiveDraft($conn, false, $scenarioId);
+try {
+    $draft = interactiveDraft($conn, false, $scenarioId);
+} catch (InvalidArgumentException $error) {
+    echo '<section class="iv-scenarios"><h2>Skenario tidak ditemukan</h2><p>Skenario ini mungkin sudah dihapus.</p><a class="iv-button" href="admin.php?page=interactive">Kembali ke skenario</a></section>';
+    return;
+}
 $videoMedia = interactiveMedia($conn);
 $editorData = $draft + ['media' => $videoMedia, 'token' => $_SESSION['settings_token'], 'scenarioId' => $scenarioId];
 ?>

@@ -44,6 +44,12 @@ document.querySelectorAll(".media-confirm-delete").forEach(button => button.addE
   document.getElementById("delete-media-name").textContent = button.dataset.mediaName;
   document.getElementById("media-delete-dialog").showModal();
 }));
+document.querySelectorAll(".scenario-confirm-delete").forEach(button => button.addEventListener("click", () => {
+  document.getElementById("delete-scenario-id").value = button.dataset.scenarioId;
+  document.getElementById("delete-scenario-revision").value = button.dataset.scenarioRevision;
+  document.getElementById("delete-scenario-name").textContent = button.dataset.scenarioName;
+  document.getElementById("scenario-delete-dialog").showModal();
+}));
 const mobileNavTrigger = document.querySelector(".mobile-nav-trigger");
 const mobileNavOverlay = document.querySelector(".mobile-nav-overlay");
 const mobileNavClose = document.querySelector(".mobile-nav-close");
@@ -646,7 +652,9 @@ function initMediaBrowser() {
   const previous = document.querySelector('[data-media-page="prev"]');
   const next = document.querySelector('[data-media-page="next"]');
   const last = document.querySelector('[data-media-page="last"]');
-  const pageSize = 8;
+  function pageSize() {
+    return gallery.classList.contains("list-view") ? 8 : Math.max(1, getComputedStyle(gallery).gridTemplateColumns.trim().split(/\s+/).length) * 2;
+  }
   let page = 1;
   let query = "";
   cards.forEach(card => {
@@ -657,12 +665,12 @@ function initMediaBrowser() {
   function render() {
     const filtered = cards.filter((card) => card.textContent.toLowerCase().includes(query) && sorting.matches(card)).sort(sorting.compare);
     filtered.forEach(card => gallery.append(card));
-    const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    const size = pageSize(), pages = Math.max(1, Math.ceil(filtered.length / size));
     page = Math.max(1, Math.min(page, pages));
     cards.forEach((card) => (card.hidden = true));
-    filtered.slice((page - 1) * pageSize, page * pageSize).forEach((card) => (card.hidden = false));
-    const start = filtered.length ? (page - 1) * pageSize + 1 : 0;
-    info.textContent = `Showing ${start}-${Math.min(page * pageSize, filtered.length)} of ${filtered.length} files`;
+    filtered.slice((page - 1) * size, page * size).forEach((card) => (card.hidden = false));
+    const start = filtered.length ? (page - 1) * size + 1 : 0;
+    info.textContent = `Showing ${start}-${Math.min(page * size, filtered.length)} of ${filtered.length} files`;
     current.textContent = page;
     first.disabled = previous.disabled = page === 1;
     next.disabled = last.disabled = page === pages;
@@ -671,12 +679,26 @@ function initMediaBrowser() {
   document.querySelectorAll("[data-media-view]").forEach((button) => button.addEventListener("click", () => {
     document.querySelectorAll("[data-media-view]").forEach((item) => item.classList.toggle("active", item === button));
     gallery.classList.toggle("list-view", button.dataset.mediaView === "list");
+    page = 1; render();
   }));
   first.onclick = () => { page = 1; render(); };
   previous.onclick = () => { page--; render(); };
   next.onclick = () => { page++; render(); };
-  last.onclick = () => { page = Math.max(1, Math.ceil(cards.filter((card) => card.textContent.toLowerCase().includes(query) && sorting.matches(card)).length / pageSize)); render(); };
+  last.onclick = () => { page = Math.max(1, Math.ceil(cards.filter((card) => card.textContent.toLowerCase().includes(query) && sorting.matches(card)).length / pageSize())); render(); };
   render();
+  let galleryWidth = gallery.clientWidth;
+  new ResizeObserver(() => {
+    if (gallery.clientWidth === galleryWidth) return;
+    galleryWidth = gallery.clientWidth; page = 1; render();
+  }).observe(gallery);
+  const thumbnails = new IntersectionObserver(entries => entries.forEach(({target, isIntersecting}) => {
+    if (!isIntersecting) return;
+    target.addEventListener("loadeddata", () => target.classList.add("is-ready"), {once:true});
+    target.addEventListener("error", () => target.classList.remove("is-ready"));
+    target.preload = "metadata"; target.src = target.dataset.src; target.load();
+    thumbnails.unobserve(target);
+  }), {rootMargin:"160px"});
+  gallery.querySelectorAll("[data-media-thumbnail]").forEach(video => thumbnails.observe(video));
 }
 
 function buildProfileTable() {

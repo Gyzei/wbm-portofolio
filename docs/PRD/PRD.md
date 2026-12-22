@@ -27,6 +27,6 @@ The project is a public personal-portfolio site backed by an administrator CMS. 
 - An admin can select or disable the saved scenario shown below Highlights; visitors receive only its validated playback data. See [[docs/features/active-interactive-scenario]].
 
 ## Scope exclusions and unknowns
-- Scenario deletion and separate publication snapshots are not implemented; an active public scenario uses its latest saved draft.
+- Separate publication snapshots are not implemented; an active public scenario uses its latest saved draft. Confirmed scenario deletion is permanent, guarded by revision, and preserves source media.
 - Production hosting/deployment requirements and supported browser matrix are **unknown** from repository evidence.
 - No package manifest or automated build configuration is present in the project root.

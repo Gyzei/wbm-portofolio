@@ -6,6 +6,9 @@
 .iv-scenario h3{margin:0 0 8px;overflow-wrap:anywhere;font-size:20px}
 .iv-scenario p{margin:0;color:#597280;font-size:13px}
 .iv-scenario .iv-button{flex-shrink:0}
+.iv-scenario-actions{display:flex;justify-content:flex-end;gap:8px;white-space:nowrap}
+.iv-scenario-table .actions-column{width:150px}
+.iv-scenario-actions .iv-button{min-height:44px}
 .iv-publication{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,300px) auto;align-items:end;gap:20px;margin:24px 0;padding:24px;background:#f0f6f9;border-radius:8px}
 .iv-publication h3{margin:0 0 8px;font-size:17px;color:#17384d}
 .iv-publication p{max-width:520px;margin:0;font-size:13px;line-height:1.7;color:#597280}

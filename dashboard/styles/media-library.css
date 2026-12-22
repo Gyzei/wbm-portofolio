@@ -166,7 +166,7 @@
 }
 .media-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
   gap: 16px;
   user-select: none;
   -webkit-user-select: none;
@@ -175,6 +175,9 @@
   grid-template-columns: 1fr;
   gap: 9px;
 }
+.media-preview:has(video){position:relative;overflow:hidden}
+.media-preview video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0}
+.media-preview video.is-ready{opacity:1}
 .media-gallery.list-view .media-list-item {
   display: flex;
   height: 96px;

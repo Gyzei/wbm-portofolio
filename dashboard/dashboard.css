@@ -1,7 +1,7 @@
 @import url("styles/tokens.css");
 @import url("styles/layout.css");
 @import url("styles/catalogue.css");
-@import url("styles/media-library.css");
+@import url("styles/media-library.css?v=20261105-1");
 @import url("styles/forms-and-dialogs.css");
 @import url("styles/responsive.css");
 .theme-toggle{display:none!important}

@@ -8,16 +8,45 @@ function initializeInteractiveDraft(mysqli $conn): void
         revision INT UNSIGNED NOT NULL DEFAULT 0,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-    $conn->query('INSERT IGNORE INTO interactive_video (id,graph) VALUES (1,\'{"title":"Video interaktif baru","startId":null,"scenes":[]}\')');
     $conn->query('CREATE TABLE IF NOT EXISTS interactive_video_settings (id TINYINT UNSIGNED PRIMARY KEY, scenario_id INT UNSIGNED NULL) ENGINE=InnoDB');
     $conn->query('INSERT IGNORE INTO interactive_video_settings (id,scenario_id) VALUES (1,NULL)');
+    // Seed once; reloading the library must not resurrect a deleted scenario.
+    if ($conn->affected_rows === 1) $conn->query('INSERT IGNORE INTO interactive_video (id,graph) VALUES (1,\'{"title":"Video interaktif baru","startId":null,"scenes":[]}\')');
+}
+
+function lockInteractiveSettings(mysqli $conn): void
+{
+    $conn->query('SELECT id FROM interactive_video_settings WHERE id=1 FOR UPDATE');
+}
+
+function deleteInteractiveScenario(mysqli $conn, int $id, int $revision): void
+{
+    $conn->begin_transaction();
+    try {
+        lockInteractiveSettings($conn);
+        $query = $conn->prepare('SELECT revision FROM interactive_video WHERE id=? FOR UPDATE');
+        $query->bind_param('i', $id);
+        $query->execute();
+        $row = $query->get_result()->fetch_assoc();
+        if (!$row || (int)$row['revision'] !== $revision) throw new InvalidArgumentException('Skenario telah berubah atau sudah dihapus. Muat ulang daftar sebelum mencoba lagi.');
+        $clear = $conn->prepare('UPDATE interactive_video_settings SET scenario_id=NULL WHERE id=1 AND scenario_id=?');
+        $clear->bind_param('i', $id);
+        $clear->execute();
+        $delete = $conn->prepare('DELETE FROM interactive_video WHERE id=? AND revision=?');
+        $delete->bind_param('ii', $id, $revision);
+        $delete->execute();
+        $conn->commit();
+    } catch (Throwable $error) {
+        $conn->rollback();
+        throw $error;
+    }
 }
 
 function setActiveInteractiveScenario(mysqli $conn, ?int $id): void
 {
     $conn->begin_transaction();
     try {
-        interactiveDraft($conn, true);
+        lockInteractiveSettings($conn);
         if ($id !== null) {
             $graph = validateInteractiveGraph(interactiveDraft($conn, true, $id)['graph'], array_map('intval', array_column(interactiveMedia($conn), 'id')));
             if (!$graph['scenes']) throw new InvalidArgumentException('Skenario kosong tidak dapat ditampilkan.');
@@ -98,8 +127,8 @@ function saveInteractiveDraft(mysqli $conn, $graph, int $revision, int $id = 1):
 {
     $conn->begin_transaction();
     try {
-        interactiveDraft($conn, true);
-        if (($id === 1 ? interactiveDraft($conn) : interactiveDraft($conn, true, $id))['revision'] !== $revision) {
+        lockInteractiveSettings($conn);
+        if (interactiveDraft($conn, true, $id)['revision'] !== $revision) {
             $conn->rollback();
             return false;
         }
@@ -120,7 +149,7 @@ function deleteInteractiveMedia(mysqli $conn, int $id): string
 {
     $conn->begin_transaction();
     try {
-        interactiveDraft($conn, true);
+        lockInteractiveSettings($conn);
         $drafts = $conn->query('SELECT graph FROM interactive_video ORDER BY id FOR UPDATE')->fetch_all(MYSQLI_ASSOC);
         $files = $conn->query('SELECT id,fileAddress FROM fileBrowser')->fetch_all(MYSQLI_ASSOC);
         $path = false;

@@ -284,7 +284,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   .page-content .media-gallery.list-view .media-name,.page-content .media-gallery.list-view .media-meta{grid-column:1}
   .page-content .media-gallery.list-view .media-meta{font-size:10px}
   .page-content .media-gallery.list-view .media-actions{grid-column:1;grid-row:3;gap:8px}
-  .media-gallery:not(.list-view){grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr))}
+  .media-gallery:not(.list-view){grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
   .filter-sorter{width:100%;margin-left:0;flex-wrap:wrap;gap:10px}
   .filter-control{flex:1 1 100%}
   .filter-control>span{min-width:50px}

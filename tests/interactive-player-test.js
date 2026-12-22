@@ -14,7 +14,7 @@ document.getElementById('run').addEventListener('click', async () => {
     frame.title = 'Public player sandbox';
     frame.style = 'position:absolute;left:-4000px;top:0;width:1200px;height:850px;border:0';
     const ready = new Promise(resolve => { frame.onload = resolve; });
-    frame.srcdoc = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${base.href}"><link rel="stylesheet" href="client.css"><link rel="stylesheet" href="portfolio-refresh.css"><link rel="stylesheet" href="dashboard/interactive.css?v=21"></head><body class="client-page"><section class="section"><div class="container"><h2>Cerita interaktif</h2><div class="iv-preview-dialog iv-public-player" data-ui>${markup}</div></div></section><script src="dashboard/interactive-player.js?v=2"></script></body></html>`;
+    frame.srcdoc = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${base.href}"><link rel="stylesheet" href="client.css"><link rel="stylesheet" href="portfolio-refresh.css"><link rel="stylesheet" href="dashboard/interactive.css?v=22"></head><body class="client-page"><section class="section"><div class="container"><h2>Cerita interaktif</h2><div class="iv-preview-dialog iv-public-player" data-ui>${markup}</div></div></section><script src="dashboard/interactive-player.js?v=2"></script></body></html>`;
     document.body.append(frame); await ready;
     const win = frame.contentWindow, doc = frame.contentDocument;
     const get = id => doc.getElementById(`iv-${id}`);

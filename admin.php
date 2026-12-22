@@ -37,6 +37,23 @@ $settingsError = '';
 $settingsValues = $account;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $a = $_POST['action'] ?? '';
+  if ($a === 'delete_scenario') {
+    if (!is_string($_POST['csrf_token'] ?? null) || !hash_equals($_SESSION['settings_token'], $_POST['csrf_token'])) back('interactive', 'invalid');
+    $deleteId = filter_var($_POST['scenario_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
+    $deleteRevision = filter_var($_POST['revision'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
+    if ($deleteId === false || $deleteRevision === false) back('interactive', 'invalid');
+    require_once __DIR__ . '/dashboard/interactive-store.php';
+    try {
+      initializeInteractiveDraft($conn);
+      deleteInteractiveScenario($conn, $deleteId, $deleteRevision);
+      back('interactive', 'deleted');
+    } catch (InvalidArgumentException $error) {
+      back('interactive', 'scenariochanged');
+    } catch (Throwable $error) {
+      error_log('Delete interactive scenario: ' . $error->getMessage());
+      back('interactive', 'scenariodeletefailed');
+    }
+  }
   if ($a === 'active_scenario') {
     if (!is_string($_POST['csrf_token'] ?? null) || !hash_equals($_SESSION['settings_token'], $_POST['csrf_token'])) back('interactive', 'invalid');
     $activeId = filter_var($_POST['active_scenario'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 2147483647]]);
@@ -311,6 +328,8 @@ if (isset($_GET['edit'])) foreach ($page === 'slides' ? $slides : $projects as $
 $msgs = ['saved' => 'Perubahan berhasil disimpan.', 'deleted' => 'Data berhasil dihapus.', 'uploaded' => 'Media berhasil diunggah.', 'uploadfailed' => 'Media belum dapat disimpan. Periksa koneksi database dan log server, lalu coba lagi.', 'invalid' => 'Periksa data wajib atau format file.', 'exists' => 'Username sudah digunakan.', 'inuse' => 'Video masih digunakan oleh scene. Lepaskan video di editor Video Interaktif dan simpan terlebih dahulu.', 'deletefailed' => 'Media belum dapat dihapus. Periksa file atau koneksi database, lalu coba lagi.', 'projectdeletefailed' => 'Project dan highlight belum dapat dihapus. Coba lagi.', 'cleanupfailed' => 'Entri media telah dihapus, tetapi file fisik belum terhapus. Periksa log server untuk membersihkan file tersebut.'];
 $msgs['scenarioinvalid'] = 'Skenario belum dapat ditampilkan. Pilih skenario berisi scene dan media yang valid, lalu simpan.';
 $msgs['activationfailed'] = 'Skenario aktif belum dapat disimpan. Coba lagi.';
+$msgs['scenariochanged'] = 'Skenario telah berubah atau sudah dihapus. Muat ulang daftar sebelum mencoba lagi.';
+$msgs['scenariodeletefailed'] = 'Skenario belum dapat dihapus. Coba lagi; video sumber tidak dihapus.';
 ?>
 <!doctype html>
 <html lang="id">
@@ -322,9 +341,9 @@ $msgs['activationfailed'] = 'Skenario aktif belum dapat disimpan. Coba lagi.';
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="dashboard/dashboard.css?v=20261007-5">
-  <link rel="stylesheet" href="dashboard/consistency.css?v=20261008-1">
-  <?php if ($page === 'interactive'): ?><link rel="stylesheet" href="dashboard/interactive.css?v=21"><?php endif ?>
+  <link rel="stylesheet" href="dashboard/dashboard.css?v=20261105-1">
+  <link rel="stylesheet" href="dashboard/consistency.css?v=20261105-1">
+  <?php if ($page === 'interactive'): ?><link rel="stylesheet" href="dashboard/interactive.css?v=22"><?php endif ?>
 </head>
 
 <body class="<?= $page === 'interactive' ? 'interactive-page' . ($scenarioId ? ' iv-fullscreen' : '') : '' ?>">
@@ -486,7 +505,7 @@ $msgs['activationfailed'] = 'Skenario aktif belum dapat disimpan. Coba lagi.';
             <div class="media-gallery" id="media-gallery">
               <?php foreach ($media as $f): $ext = strtoupper(pathinfo($f['fileName'], PATHINFO_EXTENSION)); ?>
                 <article class="media-card" data-name="<?= e($f['fileName']) ?>" data-created="<?= e($f['created_at'] ?? '') ?>" data-id="<?= (int)$f['id'] ?>">
-                  <a class="media-preview" href="<?= e($f['fileAddress']) ?>" target="_blank" title="Open <?= e($f['fileName']) ?>"><?php if (preg_match('/\.(jpg|jpeg|png|gif|svg|webp)$/i', $f['fileName'])): ?><img src="<?= e($f['fileAddress']) ?>" alt="<?= e($f['fileName']) ?>" loading="lazy"><?php else: ?><span><?= $ext ?></span><?php endif ?></a>
+                  <a class="media-preview" href="<?= e($f['fileAddress']) ?>" target="_blank" title="Open <?= e($f['fileName']) ?>"><?php if (preg_match('/\.(jpg|jpeg|png|gif|svg|webp)$/i', $f['fileName'])): ?><img src="<?= e($f['fileAddress']) ?>" alt="<?= e($f['fileName']) ?>" loading="lazy"><?php elseif (preg_match('/\.(mp4|webm|mov)$/i', $f['fileAddress'])): ?><video data-media-thumbnail data-src="<?= e($f['fileAddress']) ?>#t=0.1" muted playsinline preload="none" aria-label="Thumbnail <?= e($f['fileName']) ?>"></video><span><?= e($ext) ?></span><?php else: ?><span><?= e($ext) ?></span><?php endif ?></a>
                   <div class="media-card-body">
                     <p class="media-name" title="<?= e(pathinfo($f['fileName'], PATHINFO_FILENAME)) ?>"><?= e(pathinfo($f['fileName'], PATHINFO_FILENAME)) ?></p>
                     <p class="media-meta"><?= e($ext) ?> &bull; <?= e(mediaFileSizeLabel($f['fileAddress'])) ?> &bull; <?php if (!empty($f['created_at'])): ?><time datetime="<?= e(date('c', strtotime($f['created_at']))) ?>"><?= e(date('d M Y, H:i', strtotime($f['created_at']))) ?></time><?php else: ?><span>Tanggal tidak tersedia</span><?php endif ?></p>
@@ -574,8 +593,8 @@ $msgs['activationfailed'] = 'Skenario aktif belum dapat disimpan. Coba lagi.';
       </section>
     </main>
   </div>
-  <script src="dashboard/dashboard.js?v=20261022-1"></script>
-<?php if ($page === 'interactive' && $scenarioId): ?><script src="dashboard/interactive-player.js?v=2"></script><script src="dashboard/interactive.js?v=21"></script><?php endif ?>
+  <script src="dashboard/dashboard.js?v=20261105-1"></script>
+<?php if ($page === 'interactive' && $scenarioId): ?><script src="dashboard/interactive-player.js?v=2"></script><script src="dashboard/interactive.js?v=22"></script><?php endif ?>
 </body>
 
 </html>

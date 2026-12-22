@@ -12,6 +12,11 @@ $b->set_charset('utf8mb4');
 $b->query('SET SESSION innodb_lock_wait_timeout=1');
 initializeInteractiveDraft($a);
 $original = $a->query('SELECT graph,revision,updated_at FROM interactive_video WHERE id=1')->fetch_assoc();
+$hadOriginal = $original !== null;
+if (!$hadOriginal) {
+    $a->query('INSERT INTO interactive_video (id,graph) VALUES (1,\'{"title":"Test fixture","startId":null,"scenes":[]}\')');
+    $original = $a->query('SELECT graph,revision,updated_at FROM interactive_video WHERE id=1')->fetch_assoc();
+}
 $checks = 0;
 function check(bool $condition, string $message): void {
     global $checks;
@@ -63,7 +68,7 @@ try {
     check(interactiveDraft($b, false, $scenarioId)['graph'] === $graph, 'A second scenario must reload independently.');
 
     $a->begin_transaction();
-    interactiveDraft($a, true);
+    lockInteractiveSettings($a);
     blocked(static fn() => deleteInteractiveMedia($b, $ids[1]));
     check(is_file($absolute), 'Blocked deletion must not touch the file.');
     $a->commit();
@@ -77,7 +82,7 @@ try {
     check(is_file($absolute), 'Deleting one alias must retain the file for remaining entries.');
 
     $a->begin_transaction();
-    interactiveDraft($a, true);
+    lockInteractiveSettings($a);
     blocked(static fn() => saveInteractiveDraft($b, $graph, $revision));
     $a->query('DELETE FROM fileBrowser WHERE id=' . $ids[0]);
     check(unlink($absolute), 'Concurrent delete fixture must be removed.');
@@ -104,9 +109,11 @@ try {
     $b->rollback();
     foreach ($ids as $id) $a->query('DELETE FROM fileBrowser WHERE id=' . $id);
     if ($scenarioId !== null) $a->query('DELETE FROM interactive_video WHERE id=' . $scenarioId);
-    $restore = $a->prepare('UPDATE interactive_video SET graph=?,revision=?,updated_at=? WHERE id=1');
-    $restore->bind_param('sis', $original['graph'], $original['revision'], $original['updated_at']);
-    $restore->execute();
+    if ($hadOriginal) {
+        $restore = $a->prepare('UPDATE interactive_video SET graph=?,revision=?,updated_at=? WHERE id=1');
+        $restore->bind_param('sis', $original['graph'], $original['revision'], $original['updated_at']);
+        $restore->execute();
+    } else $a->query('DELETE FROM interactive_video WHERE id=1');
     if (is_file($absolute)) unlink($absolute);
 }
 echo "$checks persistence checks passed.\n";

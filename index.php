@@ -72,7 +72,7 @@ $interactiveScenario = publicInteractiveScenario($conn);
     <!-- CSS Client Page Simple Modern -->
     <link rel="stylesheet" href="client.css?v=20261007-1">
     <link rel="stylesheet" href="portfolio-refresh.css?v=20261007-3">
-    <?php if ($interactiveScenario): ?><link rel="stylesheet" href="dashboard/interactive.css?v=21"><?php endif ?>
+    <?php if ($interactiveScenario): ?><link rel="stylesheet" href="dashboard/interactive.css?v=22"><?php endif ?>
 </head>
 <body class="client-page">
 

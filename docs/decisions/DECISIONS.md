@@ -6,8 +6,9 @@
 - Evidence: `auth.php`, `setup-admin.php`, and `tests/setup-admin-test.php`. Invalid-input checks and web denial were tested; successful setup on an empty disposable database is unverified.
 
 #### Independent administrator scenarios
-- The original shared draft is preserved as scenario 1. Additional scenarios use separate graphs and revisions; the original row lock coordinates saves and media deletion across all scenarios.
+- The original shared draft is preserved as scenario 1 on upgrade. Additional scenarios use separate graphs and revisions. Because every scenario can now be deleted, the permanent settings row 1 coordinates graph saves, activation/deletion, and media deletion instead of the original graph row.
 - Legacy scenario IDs are widened and made auto-increment on first creation; this requires database ALTER permission. Persistence and legacy migration were checked on disposable databases, not the live database.
+- The legacy default graph is seeded only with the first settings-row insertion; ordinary reloads must not resurrect deleted graphs. Scenario deletion validates its displayed revision, clears a matching active selection atomically, and never removes media. Evidence: `deleteInteractiveScenario`, `lockInteractiveSettings`, and `tests/interactive-scenario-delete-test.php` (**16 isolated checks passed**).
 
 #### Optional per-choice timer
 - Status: Accepted (implemented; browser regression still needs execution).
